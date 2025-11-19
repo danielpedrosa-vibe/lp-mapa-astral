@@ -10,6 +10,17 @@ export default {
   theme: {
   	extend: {
   		colors: {
+  			// Custom colors for Mapa Astral da Alma
+  			'night-blue': '#1a1a2e',
+  			'deep-purple': '#2d1b4e',
+  			'elegant-gold': '#c9a869',
+  			'mystic-purple': '#7c3aed',
+  			'vibrant-gold': '#fbbf24',
+  			'guarantee-green': '#10b981',
+  			'urgency-red': '#ef4444',
+  			'light-gray': '#f3f4f6',
+
+  			// shadcn defaults
   			background: 'hsl(var(--background))',
   			foreground: 'hsl(var(--foreground))',
   			card: {
@@ -61,6 +72,10 @@ export default {
   				ring: 'hsl(var(--sidebar-ring))'
   			}
   		},
+  		fontFamily: {
+  			'playfair': ['Playfair Display', 'serif'],
+  			'inter': ['Inter', 'sans-serif'],
+  		},
   		borderRadius: {
   			lg: 'var(--radius)',
   			md: 'calc(var(--radius) - 2px)',
@@ -68,25 +83,58 @@ export default {
   		},
   		keyframes: {
   			'accordion-down': {
-  				from: {
-  					height: '0'
-  				},
-  				to: {
-  					height: 'var(--radix-accordion-content-height)'
-  				}
+  				from: { height: '0' },
+  				to: { height: 'var(--radix-accordion-content-height)' }
   			},
   			'accordion-up': {
-  				from: {
-  					height: 'var(--radix-accordion-content-height)'
+  				from: { height: 'var(--radix-accordion-content-height)' },
+  				to: { height: '0' }
+  			},
+  			'pulse-glow': {
+  				'0%, 100%': {
+  					boxShadow: '0 0 20px rgba(251, 191, 36, 0.4)',
+  					transform: 'scale(1)'
   				},
-  				to: {
-  					height: '0'
+  				'50%': {
+  					boxShadow: '0 0 40px rgba(251, 191, 36, 0.8)',
+  					transform: 'scale(1.02)'
   				}
+  			},
+  			'twinkle': {
+  				'0%, 100%': { opacity: '0.3' },
+  				'50%': { opacity: '1' }
+  			},
+  			'float': {
+  				'0%, 100%': { transform: 'translateY(0)' },
+  				'50%': { transform: 'translateY(-10px)' }
+  			},
+  			'slide-up': {
+  				'0%': { transform: 'translateY(20px)', opacity: '0' },
+  				'100%': { transform: 'translateY(0)', opacity: '1' }
+  			},
+  			'slide-in-right': {
+  				'0%': { transform: 'translateX(20px)', opacity: '0' },
+  				'100%': { transform: 'translateX(0)', opacity: '1' }
+  			},
+  			'fade-in': {
+  				'0%': { opacity: '0' },
+  				'100%': { opacity: '1' }
+  			},
+  			'bounce-gentle': {
+  				'0%, 100%': { transform: 'translateY(0)' },
+  				'50%': { transform: 'translateY(-5px)' }
   			}
   		},
   		animation: {
   			'accordion-down': 'accordion-down 0.2s ease-out',
-  			'accordion-up': 'accordion-up 0.2s ease-out'
+  			'accordion-up': 'accordion-up 0.2s ease-out',
+  			'pulse-glow': 'pulse-glow 2s ease-in-out infinite',
+  			'twinkle': 'twinkle 3s ease-in-out infinite',
+  			'float': 'float 3s ease-in-out infinite',
+  			'slide-up': 'slide-up 0.6s ease-out',
+  			'slide-in-right': 'slide-in-right 0.6s ease-out',
+  			'fade-in': 'fade-in 0.6s ease-out',
+  			'bounce-gentle': 'bounce-gentle 2s ease-in-out infinite'
   		}
   	}
   },
