@@ -347,7 +347,7 @@ export default function FormsMapaSinastria() {
     };
 
     const { error } = await supabase
-      .from('synastry_orders')
+      .from('mapa_sinastria_orders') // Updated table name
       .insert([orderData]);
 
     if (error) {

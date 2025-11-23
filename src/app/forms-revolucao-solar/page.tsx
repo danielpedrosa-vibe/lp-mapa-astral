@@ -336,7 +336,7 @@ export default function FormsRevolucaoSolar() {
     };
 
     const { error } = await supabase
-      .from('solar_return_orders')
+      .from('revolucao_solar_orders') // Updated table name
       .insert([orderData]);
 
     if (error) {

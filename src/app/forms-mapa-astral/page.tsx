@@ -322,7 +322,7 @@ export default function FormsMapaAstral() {
     };
 
     const { error } = await supabase
-      .from('birth_chart_orders')
+      .from('mapa_astral_orders') // Updated table name
       .insert([orderData]);
 
     if (error) {
