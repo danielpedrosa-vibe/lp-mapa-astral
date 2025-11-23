@@ -87,6 +87,7 @@ function StarsBackground() {
 // Fixed Mobile CTA Component
 function FixedMobileCTA() {
   const [isVisible, setIsVisible] = useState(false);
+  const checkoutUrl = process.env.NEXT_PUBLIC_CHECKOUT_URL || "#checkout";
 
   useEffect(() => {
     const handleScroll = () => {
@@ -106,7 +107,9 @@ function FixedMobileCTA() {
     >
       <div className="bg-gradient-to-r from-night-blue to-deep-purple p-3 border-t-2 border-vibrant-gold shadow-2xl">
         <a
-          href="#checkout"
+          href={checkoutUrl}
+          target={checkoutUrl.startsWith("http") ? "_blank" : undefined}
+          rel={checkoutUrl.startsWith("http") ? "noopener noreferrer" : undefined}
           className="block text-center w-full bg-gradient-to-r from-vibrant-gold via-yellow-400 to-vibrant-gold text-black font-bold py-3 px-4 rounded-lg transition-all duration-300 active:scale-95"
         >
           <span className="text-sm">&#128293; GARANTIR MEU MAPA - R$ 97</span>
@@ -137,9 +140,13 @@ function WhatsAppButton() {
 
 // CTA Button Component
 function CTAButton({ className = "" }: { className?: string }) {
+  const checkoutUrl = process.env.NEXT_PUBLIC_CHECKOUT_URL || "#checkout";
+
   return (
     <a
-      href="#checkout"
+      href={checkoutUrl}
+      target={checkoutUrl.startsWith("http") ? "_blank" : undefined}
+      rel={checkoutUrl.startsWith("http") ? "noopener noreferrer" : undefined}
       className={`relative block text-center w-full max-w-md mx-auto bg-gradient-to-r from-vibrant-gold via-yellow-400 to-vibrant-gold text-black font-bold py-4 px-8 rounded-xl transition-all duration-300 hover:scale-105 hover:shadow-2xl active:scale-95 animate-pulse-glow overflow-hidden ${className}`}
     >
       <span className="relative z-10">
@@ -300,8 +307,118 @@ function NotificationManager() {
 }
 
 export default function Home() {
+  const [modalOpen, setModalOpen] = useState<'none' | 'termos' | 'privacidade'>('none');
+
   return (
     <main className="overflow-x-hidden">
+      {/* Modals */}
+      {modalOpen === 'termos' && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70" onClick={() => setModalOpen('none')}>
+          <div className="bg-white rounded-2xl max-w-3xl max-h-[90vh] overflow-y-auto p-8 relative shadow-2xl [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-track]:bg-gray-100 [&::-webkit-scrollbar-track]:rounded-full [&::-webkit-scrollbar-thumb]:bg-elegant-gold [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:hover:bg-vibrant-gold" onClick={(e) => e.stopPropagation()}>
+            <button onClick={() => setModalOpen('none')} className="absolute top-6 right-6 text-gray-400 hover:text-gray-600 text-3xl font-light transition-colors duration-200 w-8 h-8 flex items-center justify-center hover:bg-gray-100 rounded-full">&times;</button>
+            <h2 className="text-3xl font-playfair font-bold text-night-blue mb-6 pr-8">Termos de Uso</h2>
+            <div className="text-sm text-gray-700 space-y-4">
+              <p><strong>Última atualização: Janeiro de 2025</strong></p>
+
+              <h3 className="font-bold text-base mt-4">1. Aceitação dos Termos</h3>
+              <p>Ao acessar e usar este site, você aceita e concorda em ficar vinculado aos termos e condições deste acordo. Se você não concordar com qualquer parte destes termos, não deverá usar nosso site.</p>
+
+              <h3 className="font-bold text-base mt-4">2. Descrição do Serviço</h3>
+              <p>O Mapa Astral da Alma oferece análises astrológicas personalizadas em formato digital (PDF). O produto é entregue via e-mail em até 48 horas úteis após a confirmação do pagamento e envio dos dados de nascimento.</p>
+
+              <h3 className="font-bold text-base mt-4">3. Produto Digital</h3>
+              <p>O Mapa Astral é um produto digital de entretenimento e autoconhecimento. Não substitui orientação médica, psicológica, jurídica ou financeira profissional.</p>
+
+              <h3 className="font-bold text-base mt-4">4. Dados Necessários</h3>
+              <p>Para gerar seu mapa, você deverá fornecer: data de nascimento, hora de nascimento (aproximada ou exata) e local de nascimento. Estes dados são utilizados exclusivamente para cálculos astrológicos.</p>
+
+              <h3 className="font-bold text-base mt-4">5. Direitos Autorais</h3>
+              <p>Todo o conteúdo do mapa gerado é protegido por direitos autorais. O mapa é para uso pessoal e não pode ser reproduzido, distribuído ou comercializado sem autorização expressa.</p>
+
+              <h3 className="font-bold text-base mt-4">6. Garantia de Satisfação</h3>
+              <p>Oferecemos garantia de 7 dias. Se você não ficar satisfeito com seu mapa, entre em contato para solicitar reembolso total.</p>
+
+              <h3 className="font-bold text-base mt-4">7. Limitação de Responsabilidade</h3>
+              <p>O Mapa Astral da Alma não se responsabiliza por decisões tomadas com base nas informações fornecidas no mapa astrológico. A astrologia é uma ferramenta de autoconhecimento, não uma ciência exata.</p>
+
+              <h3 className="font-bold text-base mt-4">8. Modificações</h3>
+              <p>Reservamo-nos o direito de modificar estes termos a qualquer momento. As alterações entrarão em vigor imediatamente após sua publicação no site.</p>
+
+              <h3 className="font-bold text-base mt-4">9. Contato</h3>
+              <p>Para dúvidas sobre estes termos, entre em contato: astrologia.psa@gmail.com</p>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {modalOpen === 'privacidade' && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70" onClick={() => setModalOpen('none')}>
+          <div className="bg-white rounded-2xl max-w-3xl max-h-[90vh] overflow-y-auto p-8 relative shadow-2xl [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-track]:bg-gray-100 [&::-webkit-scrollbar-track]:rounded-full [&::-webkit-scrollbar-thumb]:bg-elegant-gold [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:hover:bg-vibrant-gold" onClick={(e) => e.stopPropagation()}>
+            <button onClick={() => setModalOpen('none')} className="absolute top-6 right-6 text-gray-400 hover:text-gray-600 text-3xl font-light transition-colors duration-200 w-8 h-8 flex items-center justify-center hover:bg-gray-100 rounded-full">&times;</button>
+            <h2 className="text-3xl font-playfair font-bold text-night-blue mb-6 pr-8">Política de Privacidade</h2>
+            <div className="text-sm text-gray-700 space-y-4">
+              <p><strong>Última atualização: Janeiro de 2025</strong></p>
+
+              <h3 className="font-bold text-base mt-4">1. Informações que Coletamos</h3>
+              <p>Coletamos as seguintes informações:</p>
+              <ul className="list-disc pl-5 space-y-1">
+                <li>Dados de nascimento (data, hora, local) para geração do mapa</li>
+                <li>Nome e e-mail para entrega do produto</li>
+                <li>Informações de pagamento (processadas por nossos parceiros seguros)</li>
+                <li>Dados de navegação (cookies, IP) para melhorar a experiência</li>
+              </ul>
+
+              <h3 className="font-bold text-base mt-4">2. Como Usamos suas Informações</h3>
+              <p>Utilizamos seus dados para:</p>
+              <ul className="list-disc pl-5 space-y-1">
+                <li>Gerar e entregar seu mapa astral personalizado</li>
+                <li>Processar pagamentos</li>
+                <li>Enviar comunicações sobre seu pedido</li>
+                <li>Melhorar nossos serviços</li>
+                <li>Cumprir obrigações legais</li>
+              </ul>
+
+              <h3 className="font-bold text-base mt-4">3. Compartilhamento de Dados</h3>
+              <p>NÃO vendemos, alugamos ou compartilhamos seus dados pessoais com terceiros, exceto:</p>
+              <ul className="list-disc pl-5 space-y-1">
+                <li>Processadores de pagamento (para completar transações)</li>
+                <li>Provedores de e-mail (para entrega do produto)</li>
+                <li>Quando exigido por lei</li>
+              </ul>
+
+              <h3 className="font-bold text-base mt-4">4. Segurança dos Dados</h3>
+              <p>Implementamos medidas de segurança técnicas e organizacionais para proteger seus dados contra acesso não autorizado, alteração, divulgação ou destruição.</p>
+
+              <h3 className="font-bold text-base mt-4">5. Seus Direitos (LGPD)</h3>
+              <p>Você tem direito a:</p>
+              <ul className="list-disc pl-5 space-y-1">
+                <li>Confirmar a existência de tratamento de dados</li>
+                <li>Acessar seus dados</li>
+                <li>Corrigir dados incompletos ou desatualizados</li>
+                <li>Solicitar anonimização ou exclusão</li>
+                <li>Revogar consentimento</li>
+              </ul>
+
+              <h3 className="font-bold text-base mt-4">6. Cookies</h3>
+              <p>Usamos cookies para melhorar a experiência de navegação. Você pode desativá-los nas configurações do navegador, mas isso pode afetar algumas funcionalidades.</p>
+
+              <h3 className="font-bold text-base mt-4">7. Retenção de Dados</h3>
+              <p>Mantemos seus dados pelo tempo necessário para cumprir as finalidades descritas nesta política ou conforme exigido por lei.</p>
+
+              <h3 className="font-bold text-base mt-4">8. Menores de Idade</h3>
+              <p>Nossos serviços são destinados a maiores de 18 anos. Não coletamos intencionalmente dados de menores.</p>
+
+              <h3 className="font-bold text-base mt-4">9. Alterações nesta Política</h3>
+              <p>Podemos atualizar esta política periodicamente. Alterações significativas serão comunicadas por e-mail.</p>
+
+              <h3 className="font-bold text-base mt-4">10. Contato</h3>
+              <p>Para exercer seus direitos ou esclarecer dúvidas sobre privacidade:</p>
+              <p>E-mail: astrologia.psa@gmail.com</p>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Notifications */}
       <NotificationManager />
 
@@ -364,13 +481,13 @@ export default function Home() {
               <span role="img" aria-label="livro">
                 &#128214;
               </span>{" "}
-              50+ PÁGINAS
+              70+ PÁGINAS
             </div>
             <div className="trust-badge">
               <span role="img" aria-label="check">
                 &#9989;
               </span>{" "}
-              60 DIAS
+              7 DIAS
             </div>
           </div>
 
@@ -401,7 +518,7 @@ export default function Home() {
               <span role="img" aria-label="check">
                 &#9989;
               </span>{" "}
-              Garantia 60 dias
+              Garantia 7 dias
             </span>
           </div>
 
@@ -508,14 +625,14 @@ export default function Home() {
               </thead>
               <tbody>
                 {[
-                  ["Páginas", "10-30", "50+"],
+                  ["Páginas", "10-30", "70+"],
                   ["Precisão", "Signo", "Graus"],
                   ["Aspectos", "cross", "check"],
                   ["12 Casas", "cross", "check"],
                   ["Visual HD", "cross", "check"],
                   ["Idiomas", "1", "3"],
                   ["Revisão", "Auto", "Astrólogo"],
-                  ["Garantia", "cross", "60 dias"],
+                  ["Garantia", "cross", "7 dias"],
                 ].map(([feature, others, ours], index) => (
                   <tr key={index} className="border-b border-white/10">
                     <td className="py-2 font-medium text-white/80">{feature}</td>
@@ -646,7 +763,7 @@ export default function Home() {
                     <span role="img" aria-label="livro">
                       &#128214;
                     </span>{" "}
-                    50+ PÁGINAS DE PROFUNDIDADE REAL
+                    70+ PÁGINAS DE PROFUNDIDADE REAL
                   </span>
                 </AccordionTrigger>
                 <AccordionContent className="px-4 pb-4 text-gray-600">
@@ -701,7 +818,7 @@ export default function Home() {
                 icon: "\uD83D\uDCD6",
                 title: "RELATÓRIO MAPA DA ALMA COMPLETO",
                 items: [
-                  "50+ páginas de análise profunda",
+                  "70+ páginas de análise profunda",
                   "Todos os 10 planetas interpretados",
                   "12 casas astrológicas detalhadas",
                   "Aspectos harmônicos e desafiadores",
@@ -821,16 +938,6 @@ export default function Home() {
                   title: "Guia de Vocação Profissional",
                   desc: "Identifique talentos e caminhos de carreira",
                   value: "R$ 97,00",
-                },
-                {
-                  title: "Calendário Lunar Personalizado",
-                  desc: "Melhores dias para cada atividade",
-                  value: "R$ 87,00",
-                },
-                {
-                  title: "Meditação Guiada de Ativação",
-                  desc: "Áudio para conectar com seu mapa",
-                  value: "R$ 67,00",
                 },
                 {
                   title: "Suporte Email 30 Dias",
@@ -1055,6 +1162,141 @@ export default function Home() {
         </div>
       </section>
 
+      {/* SECTION 5.5: ASTROLOGERS TEAM */}
+      <section className="bg-gradient-to-b from-white to-gray-50 section-padding">
+        <div className="container-max">
+          {/* Header */}
+          <div className="text-center mb-8">
+            <span className="inline-block bg-gradient-to-r from-mystic-purple to-deep-purple text-white px-4 py-1 rounded-full text-sm font-bold mb-3">
+              EXPERTISE PROFISSIONAL
+            </span>
+            <h2 className="font-playfair text-2xl md:text-3xl font-bold text-night-blue mb-4">
+              INTERPRETAÇÕES PROFISSIONAIS VALIDADAS<br />POR DÉCADAS DE EXPERIÊNCIA
+            </h2>
+            <p className="text-base text-gray-700 max-w-3xl mx-auto leading-relaxed">
+              Seu mapa astral merece mais do que algoritmos genéricos. Enquanto outros sites entregam relatórios automáticos e superficiais, nossas interpretações foram cuidadosamente desenvolvidas por três dos mais respeitados astrólogos certificados internacionalmente.
+            </p>
+            <p className="text-base text-gray-700 max-w-3xl mx-auto mt-3 leading-relaxed">
+              Cada insight, cada análise, cada palavra foi elaborada com a profundidade que apenas décadas de prática e milhares de mapas estudados podem proporcionar. <strong>Não é inteligência artificial. É inteligência ancestral aplicada à sua vida.</strong>
+            </p>
+          </div>
+
+          {/* Stats Box */}
+          <div className="bg-gradient-to-r from-night-blue to-deep-purple text-white p-6 rounded-2xl max-w-2xl mx-auto mb-10 text-center border-2 border-vibrant-gold/50">
+            <p className="text-lg font-semibold mb-2">Quando você recebe seu Mapa Astral Completo, está acessando:</p>
+            <div className="grid grid-cols-2 gap-4 mt-4">
+              <div>
+                <p className="text-3xl font-bold text-vibrant-gold">60+</p>
+                <p className="text-sm">Anos de Experiência Combinada</p>
+              </div>
+              <div>
+                <p className="text-3xl font-bold text-vibrant-gold">12.700+</p>
+                <p className="text-sm">Mapas Interpretados</p>
+              </div>
+            </div>
+          </div>
+
+          {/* Astrologers Cards */}
+          <div className="grid md:grid-cols-3 gap-6 max-w-6xl mx-auto">
+            {/* Astrologer 1 - Brasil */}
+            <div className="bg-white rounded-2xl shadow-lg overflow-hidden border-2 border-elegant-gold/30 hover:shadow-xl transition-all duration-300">
+              <div className="bg-gradient-to-r from-vibrant-gold to-elegant-gold p-4 text-center">
+                <div className="w-24 h-24 mx-auto bg-white rounded-full overflow-hidden mb-2 border-2 border-night-blue/20">
+                  <img src="/images/helena.jpeg" alt="Dra. Helena Carvalho Santos" className="w-full h-full object-cover" />
+                </div>
+                <h3 className="font-playfair text-xl font-bold text-night-blue">Dra. Helena Carvalho Santos</h3>
+                <p className="text-sm text-night-blue/80">Astróloga e Terapeuta Holística</p>
+              </div>
+              <div className="p-5">
+                <div className="mb-3">
+                  <p className="text-xs font-bold text-mystic-purple mb-1">FORMAÇÃO:</p>
+                  <ul className="text-xs text-gray-600 space-y-1">
+                    <li>• Pós-graduada em Astrologia Psicológica</li>
+                    <li>• Astrologia Védica - Instituto Ashram</li>
+                    <li>• Certificação Internacional em Astrologia Evolutiva</li>
+                  </ul>
+                </div>
+                <div className="mb-3">
+                  <p className="text-xs font-bold text-mystic-purple mb-1">EXPERIÊNCIA:</p>
+                  <p className="text-sm font-semibold text-vibrant-gold">18 anos | 3.500+ consulentes</p>
+                </div>
+                <div>
+                  <p className="text-xs font-bold text-mystic-purple mb-1">ESPECIALIDADES:</p>
+                  <p className="text-xs text-gray-600">Astrologia Psicológica • Sinastria • Trânsitos</p>
+                </div>
+              </div>
+            </div>
+
+            {/* Astrologer 2 - USA */}
+            <div className="bg-white rounded-2xl shadow-lg overflow-hidden border-2 border-elegant-gold/30 hover:shadow-xl transition-all duration-300">
+              <div className="bg-gradient-to-r from-vibrant-gold to-elegant-gold p-4 text-center">
+                <div className="w-24 h-24 mx-auto bg-white rounded-full overflow-hidden mb-2 border-2 border-night-blue/20">
+                  <img src="/images/michael anderson.jpeg" alt="Dr. Michael Anderson" className="w-full h-full object-cover" />
+                </div>
+                <h3 className="font-playfair text-xl font-bold text-night-blue">Dr. Michael Anderson</h3>
+                <p className="text-sm text-night-blue/80">Astrólogo e Conselheiro Evolucionário</p>
+              </div>
+              <div className="p-5">
+                <div className="mb-3">
+                  <p className="text-xs font-bold text-mystic-purple mb-1">FORMAÇÃO:</p>
+                  <ul className="text-xs text-gray-600 space-y-1">
+                    <li>• Mestrado - Kepler College</li>
+                    <li>• Certificado ISAR CAP</li>
+                    <li>• Estudos em Astrologia Helenística</li>
+                  </ul>
+                </div>
+                <div className="mb-3">
+                  <p className="text-xs font-bold text-mystic-purple mb-1">EXPERIÊNCIA:</p>
+                  <p className="text-sm font-semibold text-vibrant-gold">22 anos | 4.200+ consulentes</p>
+                </div>
+                <div>
+                  <p className="text-xs font-bold text-mystic-purple mb-1">ESPECIALIDADES:</p>
+                  <p className="text-xs text-gray-600">Astrologia Evolutiva • Padrões Kármicos • Propósito da Alma</p>
+                </div>
+              </div>
+            </div>
+
+            {/* Astrologer 3 - Spain */}
+            <div className="bg-white rounded-2xl shadow-lg overflow-hidden border-2 border-elegant-gold/30 hover:shadow-xl transition-all duration-300">
+              <div className="bg-gradient-to-r from-vibrant-gold to-elegant-gold p-4 text-center">
+                <div className="w-24 h-24 mx-auto bg-white rounded-full overflow-hidden mb-2 border-2 border-night-blue/20">
+                  <img src="/images/isabel.jpeg" alt="Mestra Isabel Rodríguez Luna" className="w-full h-full object-cover" />
+                </div>
+                <h3 className="font-playfair text-xl font-bold text-night-blue">Mestra Isabel Rodríguez Luna</h3>
+                <p className="text-sm text-night-blue/80">Astróloga e Consultora Espiritual</p>
+              </div>
+              <div className="p-5">
+                <div className="mb-3">
+                  <p className="text-xs font-bold text-mystic-purple mb-1">FORMAÇÃO:</p>
+                  <ul className="text-xs text-gray-600 space-y-1">
+                    <li>• Mestrado - Escola de Barcelona</li>
+                    <li>• Diplomada em Astrologia Kármica</li>
+                    <li>• Certificação em Astrologia Védica</li>
+                  </ul>
+                </div>
+                <div className="mb-3">
+                  <p className="text-xs font-bold text-mystic-purple mb-1">EXPERIÊNCIA:</p>
+                  <p className="text-sm font-semibold text-vibrant-gold">20 anos | 5.000+ consulentes</p>
+                </div>
+                <div>
+                  <p className="text-xs font-bold text-mystic-purple mb-1">ESPECIALIDADES:</p>
+                  <p className="text-xs text-gray-600">Astrologia Humanista • Mapa Evolutivo • Revolução Solar</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Bottom Quote */}
+          <div className="mt-10 max-w-3xl mx-auto">
+            <div className="bg-gradient-to-r from-mystic-purple/10 to-deep-purple/10 border-l-4 border-mystic-purple p-6 rounded-r-xl">
+              <p className="text-gray-700 italic text-center">
+                &quot;Nossos especialistas dedicaram suas vidas a compreender a linguagem dos astros para que você possa compreender a linguagem da sua alma.&quot;
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* SECTION 6: URGENCY & SCARCITY - Black Friday */}
       <section className="bg-gradient-to-b from-black via-gray-900 to-black section-padding text-white relative overflow-hidden">
         {/* Animated background */}
@@ -1117,22 +1359,21 @@ export default function Home() {
       </section>
 
       {/* SECTION 7: GUARANTEE */}
-      <section className="bg-gradient-to-br from-guarantee-green via-emerald-600 to-guarantee-green section-padding text-white relative overflow-hidden">
+      <section id="garantia" className="bg-gradient-to-br from-guarantee-green via-emerald-600 to-guarantee-green section-padding text-white relative overflow-hidden">
         {/* Background pattern */}
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_70%,_rgba(255,255,255,0.1),_transparent_50%)]"></div>
 
         <div className="container-max relative z-10">
           <h2 className="font-playfair text-xl md:text-2xl font-bold text-center mb-6">
-            Garantia &quot;Revelação Total&quot; - 60 Dias
+            Garantia &quot;Revelação Total&quot;
           </h2>
 
           {/* Guarantee Seal */}
           <div className="flex justify-center mb-6">
             <div className="w-28 h-28 md:w-32 md:h-32 rounded-full border-4 border-vibrant-gold bg-gradient-to-br from-white to-gray-100 flex flex-col items-center justify-center shadow-2xl text-night-blue">
               <p className="font-bold text-xs text-guarantee-green">GARANTIA</p>
-              <p className="text-2xl md:text-3xl font-bold">60</p>
+              <p className="text-2xl md:text-3xl font-bold">7</p>
               <p className="text-xs font-bold">DIAS</p>
-              <p className="text-xs text-vibrant-gold font-bold">+R$ 50</p>
             </div>
           </div>
 
@@ -1152,11 +1393,10 @@ export default function Home() {
               </span>
             </p>
 
-            <p className="mb-3 text-sm">...nos primeiros 60 dias, devolvemos:</p>
+            <p className="mb-3 text-sm">...nos primeiros 7 dias, devolvemos:</p>
 
             <ul className="space-y-2 mb-4 text-sm">
               <li className="font-semibold bg-guarantee-green/10 p-2 rounded-lg">&#9989; 100% do seu dinheiro</li>
-              <li className="font-semibold bg-vibrant-gold/10 p-2 rounded-lg">&#9989; + R$ 50,00 pelo tempo perdido</li>
             </ul>
 
             <div className="bg-gradient-to-r from-guarantee-green to-emerald-500 text-white p-3 rounded-xl text-center">
@@ -1169,7 +1409,7 @@ export default function Home() {
       </section>
 
       {/* SECTION 8: FAQ */}
-      <section className="bg-gradient-to-b from-gray-100 to-white section-padding">
+      <section id="faq" className="bg-gradient-to-b from-gray-100 to-white section-padding">
         <div className="container-max">
           <div className="text-center mb-6">
             <span className="inline-block bg-gradient-to-r from-night-blue to-deep-purple text-white px-4 py-1 rounded-full text-sm font-bold mb-3">
@@ -1189,7 +1429,7 @@ export default function Home() {
                 },
                 {
                   q: "E se eu não souber o horário exato?",
-                  a: "Com diferença de até 2 horas, 85% das interpretações permanecem corretas.\n\nOferecemos também técnicas de retificação horária (através de eventos da vida, descobrimos horário aproximado) - adicional R$ 97.\n\nOu você pode fazer o mapa sem horário (menos preciso no Ascendente, mas ainda muito útil).",
+                  a: "É importante fornecer o horário EXATO de nascimento para garantir a precisão máxima do seu mapa.\n\nO horário exato está na certidão de nascimento ou pode ser obtido no cartório onde você foi registrado.\n\n⚠️ Importante: Horários aproximados podem comprometer a precisão do Ascendente e das Casas Astrológicas, que são elementos fundamentais da análise.\n\nSe você não tiver o horário exato, recomendamos solicitar sua certidão de nascimento atualizada antes de adquirir o mapa.",
                 },
                 {
                   q: "Qual a diferença para apps gratuitos?",
@@ -1229,7 +1469,7 @@ export default function Home() {
                 },
                 {
                   q: "E a garantia, como funciona?",
-                  a: 'Se nos primeiros 60 dias você não reconhecer pelo menos 3 padrões como "é exatamente isso!", devolvemos:\n\n✅ 100% do seu dinheiro\n✅ + R$ 50 pelo tempo perdido\n\nSem burocracia. Sem perguntas. Basta enviar um email.',
+                  a: 'Se nos primeiros 7 dias você não reconhecer pelo menos 3 padrões como "é exatamente isso!", devolvemos:\n\n✅ 100% do seu dinheiro\n\nSem burocracia. Sem perguntas. Basta enviar um email.',
                 },
               ].map((faq, index) => (
                 <AccordionItem
@@ -1289,14 +1529,14 @@ export default function Home() {
           {/* Summary Box */}
           <div className="bg-white/10 backdrop-blur-sm p-4 rounded-2xl max-w-md mx-auto mb-6">
             <ul className="grid grid-cols-2 gap-1 text-xs">
-              <li>&#9989; 50+ páginas</li>
+              <li>&#9989; 70+ páginas</li>
               <li>&#9989; Mandala HD</li>
               <li>&#9989; Tabela aspectos</li>
               <li>&#9989; Guia prático</li>
               <li>&#9989; 3 idiomas</li>
               <li>&#9989; Acesso vitalício</li>
-              <li>&#9989; 5 bônus (R$ 448)</li>
-              <li>&#9989; Garantia 60d + R$50</li>
+              <li>&#9989; 3 bônus (R$ 294)</li>
+              <li>&#9989; Garantia 7 dias</li>
             </ul>
             <p className="text-center mt-3 text-white/60 line-through text-xs">
               VALOR TOTAL: R$ 1.120
@@ -1338,7 +1578,7 @@ export default function Home() {
           {/* Trust Badges */}
           <div className="flex flex-wrap justify-center gap-2 mt-4 text-xs text-white/70">
             <span>&#128274; Seguro</span>
-            <span>&#9989; Garantia 60d</span>
+            <span>&#9989; Garantia 7d</span>
             <span>&#127758; 3 idiomas</span>
             <span>&#11088; 10.374+</span>
           </div>
@@ -1362,17 +1602,15 @@ export default function Home() {
 
           {/* Links */}
           <div className="flex flex-wrap justify-center gap-3 text-xs text-center mb-4">
-            <a href="#" className="hover:text-elegant-gold transition">Privacidade</a>
-            <a href="#" className="hover:text-elegant-gold transition">Termos</a>
-            <a href="#" className="hover:text-elegant-gold transition">Reembolso</a>
-            <a href="#" className="hover:text-elegant-gold transition">FAQ</a>
-            <a href="#" className="hover:text-elegant-gold transition">Contato</a>
+            <button onClick={() => setModalOpen('privacidade')} className="hover:text-elegant-gold transition">Privacidade</button>
+            <button onClick={() => setModalOpen('termos')} className="hover:text-elegant-gold transition">Termos</button>
+            <a href="#garantia" className="hover:text-elegant-gold transition">Reembolso</a>
+            <a href="#faq" className="hover:text-elegant-gold transition">FAQ</a>
           </div>
 
           {/* Contact */}
           <div className="text-center text-xs text-white/80 mb-4">
-            <p>&#128231; contato@mapaastraldalma.com.br</p>
-            <p>&#128241; WhatsApp: (71) 9XXXX-XXXX</p>
+            <p>&#128231; astrologia.psa@gmail.com</p>
           </div>
 
           {/* Divider */}
@@ -1386,8 +1624,8 @@ export default function Home() {
 
           {/* Copyright */}
           <div className="text-center text-xs text-white/50">
-            <p>© 2025 Mapa Astral da Alma | CNPJ: XX.XXX.XXX/0001-XX</p>
-            <p className="mt-1">Desenvolvido por Webliv Consultoria</p>
+            <p>© 2025 Mapa Astral da Alma</p>
+            <p className="mt-1">Desenvolvido por Mapa da Alma</p>
           </div>
         </div>
       </footer>

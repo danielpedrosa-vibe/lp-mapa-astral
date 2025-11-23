@@ -1,0 +1,1907 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mapa Astral da Alma | Descubra Seu Propósito em 48h</title>
+  <meta name="description" content="Análise astrológica profissional de 70+ páginas com precisão de graus exatos. Multi-idioma (PT/EN/ES). Garantia 7 dias. R$ 97,00">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* Reset and Base */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Colors */
+    :root {
+      --night-blue: #0a1628;
+      --deep-purple: #1a0a2e;
+      --mystic-purple: #7c3aed;
+      --vibrant-gold: #f59e0b;
+      --elegant-gold: #d4a574;
+      --urgency-red: #dc2626;
+      --guarantee-green: #10b981;
+    }
+
+    /* Typography */
+    .font-playfair {
+      font-family: 'Playfair Display', serif;
+    }
+
+    /* Gradients */
+    .hero-gradient {
+      background: linear-gradient(135deg, var(--night-blue) 0%, var(--deep-purple) 50%, var(--night-blue) 100%);
+    }
+
+    .text-gradient-gold {
+      background: linear-gradient(to right, var(--vibrant-gold), var(--elegant-gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Animations */
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 0 20px rgba(245, 158, 11, 0.5); }
+      50% { box-shadow: 0 0 40px rgba(245, 158, 11, 0.8); }
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.3; }
+      50% { opacity: 1; }
+    }
+
+    @keyframes bounce-gentle {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: .5; }
+    }
+
+    .animate-float { animation: float 3s ease-in-out infinite; }
+    .animate-pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
+    .animate-pulse { animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+    .animate-bounce-gentle { animation: bounce-gentle 2s ease-in-out infinite; }
+
+    /* Container */
+    .container-max {
+      max-width: 80rem;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    .section-padding {
+      padding: 2.5rem 1rem;
+    }
+
+    @media (min-width: 768px) {
+      .section-padding {
+        padding: 4rem 2rem;
+      }
+    }
+
+    /* Stars Background */
+    .stars-container {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .star {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: white;
+      border-radius: 50%;
+      animation: twinkle 3s ease-in-out infinite;
+    }
+
+    /* CTA Button */
+    .cta-button {
+      display: block;
+      text-align: center;
+      width: 100%;
+      max-width: 28rem;
+      margin: 0 auto;
+      background: linear-gradient(to right, var(--vibrant-gold), #facc15, var(--vibrant-gold));
+      color: black;
+      font-weight: 700;
+      padding: 1rem 2rem;
+      border-radius: 0.75rem;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      animation: pulse-glow 2s ease-in-out infinite;
+    }
+
+    .cta-button:hover {
+      transform: scale(1.05);
+    }
+
+    /* Trust Badge */
+    .trust-badge {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      padding: 0.5rem 0.75rem;
+      border-radius: 0.5rem;
+      font-size: 0.75rem;
+      text-align: center;
+      border: 1px solid rgba(245, 158, 11, 0.3);
+    }
+
+    /* Section Backgrounds */
+    .section-dark {
+      background: linear-gradient(135deg, var(--night-blue) 0%, var(--deep-purple) 100%);
+      color: white;
+    }
+
+    .section-darker {
+      background: var(--night-blue);
+      color: white;
+    }
+
+    .section-light {
+      background: linear-gradient(to bottom, rgba(26, 10, 46, 0.1), white);
+    }
+
+    .section-purple {
+      background: var(--deep-purple);
+      color: white;
+    }
+
+    .section-green {
+      background: linear-gradient(135deg, var(--guarantee-green), #059669, var(--guarantee-green));
+      color: white;
+    }
+
+    .section-black {
+      background: linear-gradient(to bottom, black, #111827, black);
+      color: white;
+    }
+
+    /* Cards */
+    .pain-card {
+      background: linear-gradient(to right, var(--night-blue), var(--deep-purple));
+      color: white;
+      padding: 1rem;
+      border-radius: 0.75rem;
+      border-left: 4px solid var(--vibrant-gold);
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+      margin-bottom: 0.75rem;
+    }
+
+    .value-card {
+      background: linear-gradient(135deg, var(--night-blue), var(--deep-purple), var(--night-blue));
+      border: 2px solid rgba(245, 158, 11, 0.5);
+      border-radius: 0.75rem;
+      padding: 1rem;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 1rem;
+    }
+
+    .value-card:hover {
+      border-color: var(--vibrant-gold);
+    }
+
+    .number-badge {
+      position: absolute;
+      top: 0.75rem;
+      left: 0.75rem;
+      width: 1.75rem;
+      height: 1.75rem;
+      background: linear-gradient(135deg, var(--vibrant-gold), var(--elegant-gold));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--night-blue);
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .bonus-card {
+      background: linear-gradient(to right, var(--night-blue), var(--deep-purple));
+      padding: 0.75rem;
+      border-radius: 0.75rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border: 1px solid rgba(245, 158, 11, 0.5);
+      margin-bottom: 0.75rem;
+    }
+
+    .testimonial-card {
+      background: linear-gradient(135deg, white, #f9fafb);
+      padding: 1rem;
+      border-radius: 0.75rem;
+      border-left: 4px solid var(--vibrant-gold);
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+      margin-bottom: 1rem;
+      color: var(--night-blue);
+    }
+
+    .stat-card {
+      background: linear-gradient(135deg, rgba(0, 0, 0, 0.5), rgba(17, 24, 39, 0.5));
+      backdrop-filter: blur(10px);
+      padding: 0.75rem;
+      border-radius: 0.75rem;
+      text-align: center;
+      border: 2px solid rgba(245, 158, 11, 0.5);
+    }
+
+    .faq-item {
+      background: linear-gradient(to right, white, #f9fafb);
+      border: 2px solid rgba(212, 165, 116, 0.3);
+      border-radius: 0.75rem;
+      margin-bottom: 0.5rem;
+      overflow: hidden;
+    }
+
+    .faq-question {
+      padding: 0.75rem;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 500;
+      color: var(--night-blue);
+    }
+
+    .faq-answer {
+      padding: 0 0.75rem 0.75rem;
+      font-size: 0.75rem;
+      color: #4b5563;
+      background: rgba(10, 22, 40, 0.05);
+      white-space: pre-line;
+      display: none;
+    }
+
+    .faq-item.active .faq-answer {
+      display: block;
+    }
+
+    /* Comparison Table */
+    .comparison-table {
+      width: 100%;
+      font-size: 0.875rem;
+    }
+
+    .comparison-table th,
+    .comparison-table td {
+      padding: 0.5rem;
+      text-align: center;
+    }
+
+    .comparison-table th {
+      border-bottom: 2px solid rgba(212, 165, 116, 0.5);
+    }
+
+    .comparison-table td {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .comparison-table td:first-child {
+      text-align: left;
+    }
+
+    /* Accordion */
+    .accordion-item {
+      background: white;
+      border: 2px solid var(--elegant-gold);
+      border-radius: 0.75rem;
+      margin-bottom: 0.75rem;
+      overflow: hidden;
+    }
+
+    .accordion-trigger {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      background: none;
+      border: none;
+      text-align: left;
+      font-weight: 500;
+      color: var(--night-blue);
+    }
+
+    .accordion-content {
+      padding: 0 1rem 1rem;
+      color: #4b5563;
+      font-size: 0.875rem;
+      display: none;
+    }
+
+    .accordion-item.active .accordion-content {
+      display: block;
+    }
+
+    /* Countdown */
+    .countdown-container {
+      display: inline-flex;
+      gap: 0.5rem;
+      background: linear-gradient(135deg, black, #111827, black);
+      padding: 1rem 1.5rem;
+      border-radius: 0.75rem;
+      border: 2px solid var(--vibrant-gold);
+    }
+
+    .countdown-item {
+      text-align: center;
+    }
+
+    .countdown-number {
+      background: rgba(220, 38, 38, 0.2);
+      padding: 0.25rem 0.5rem;
+      border-radius: 0.25rem;
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+
+    .countdown-label {
+      font-size: 0.625rem;
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    .countdown-separator {
+      color: var(--vibrant-gold);
+      font-size: 1.5rem;
+      font-weight: 700;
+      align-self: flex-start;
+      margin-top: 0.25rem;
+    }
+
+    /* Guarantee Seal */
+    .guarantee-seal {
+      width: 7rem;
+      height: 7rem;
+      border-radius: 50%;
+      border: 4px solid var(--vibrant-gold);
+      background: linear-gradient(135deg, white, #f3f4f6);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+      color: var(--night-blue);
+      margin: 0 auto;
+    }
+
+    /* WhatsApp Button */
+    .whatsapp-button {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1rem;
+      z-index: 40;
+      background: #25D366;
+      color: white;
+      width: 3rem;
+      height: 3rem;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+      text-decoration: none;
+    }
+
+    .whatsapp-button:hover {
+      background: #128C7E;
+      transform: scale(1.1);
+    }
+
+    /* Utility Classes */
+    .text-center { text-align: center; }
+    .text-left { text-align: left; }
+    .text-right { text-align: right; }
+    .font-bold { font-weight: 700; }
+    .font-semibold { font-weight: 600; }
+    .font-medium { font-weight: 500; }
+    .italic { font-style: italic; }
+    .line-through { text-decoration: line-through; }
+
+    .text-xs { font-size: 0.75rem; }
+    .text-sm { font-size: 0.875rem; }
+    .text-base { font-size: 1rem; }
+    .text-lg { font-size: 1.125rem; }
+    .text-xl { font-size: 1.25rem; }
+    .text-2xl { font-size: 1.5rem; }
+    .text-3xl { font-size: 1.875rem; }
+    .text-4xl { font-size: 2.25rem; }
+    .text-5xl { font-size: 3rem; }
+
+    .mb-1 { margin-bottom: 0.25rem; }
+    .mb-2 { margin-bottom: 0.5rem; }
+    .mb-3 { margin-bottom: 0.75rem; }
+    .mb-4 { margin-bottom: 1rem; }
+    .mb-6 { margin-bottom: 1.5rem; }
+    .mb-8 { margin-bottom: 2rem; }
+    .mt-1 { margin-top: 0.25rem; }
+    .mt-2 { margin-top: 0.5rem; }
+    .mt-3 { margin-top: 0.75rem; }
+    .mt-4 { margin-top: 1rem; }
+    .mt-6 { margin-top: 1.5rem; }
+    .mt-8 { margin-top: 2rem; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .my-4 { margin-top: 1rem; margin-bottom: 1rem; }
+    .my-6 { margin-top: 1.5rem; margin-bottom: 1.5rem; }
+
+    .p-2 { padding: 0.5rem; }
+    .p-3 { padding: 0.75rem; }
+    .p-4 { padding: 1rem; }
+    .p-5 { padding: 1.25rem; }
+    .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+
+    .rounded-lg { border-radius: 0.5rem; }
+    .rounded-xl { border-radius: 0.75rem; }
+    .rounded-2xl { border-radius: 1rem; }
+    .rounded-full { border-radius: 9999px; }
+
+    .max-w-xs { max-width: 20rem; }
+    .max-w-sm { max-width: 24rem; }
+    .max-w-md { max-width: 28rem; }
+    .max-w-lg { max-width: 32rem; }
+    .max-w-xl { max-width: 36rem; }
+    .max-w-2xl { max-width: 42rem; }
+
+    .flex { display: flex; }
+    .inline-flex { display: inline-flex; }
+    .inline-block { display: inline-block; }
+    .block { display: block; }
+    .grid { display: grid; }
+
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .items-center { align-items: center; }
+    .items-start { align-items: flex-start; }
+    .justify-center { justify-content: center; }
+    .justify-between { justify-content: space-between; }
+    .justify-end { justify-content: flex-end; }
+    .gap-1 { gap: 0.25rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-4 { gap: 1rem; }
+
+    .relative { position: relative; }
+    .absolute { position: absolute; }
+    .fixed { position: fixed; }
+    .z-10 { z-index: 10; }
+
+    .w-full { width: 100%; }
+    .min-h-screen { min-height: 100vh; }
+
+    .overflow-hidden { overflow: hidden; }
+
+    .border-t { border-top: 1px solid; }
+    .border-t-2 { border-top: 2px solid; }
+
+    .opacity-50 { opacity: 0.5; }
+    .opacity-60 { opacity: 0.6; }
+    .opacity-70 { opacity: 0.7; }
+    .opacity-80 { opacity: 0.8; }
+    .opacity-90 { opacity: 0.9; }
+
+    .transition-all { transition: all 0.3s ease; }
+
+    /* Grid responsive */
+    .grid-cols-2 { grid-template-columns: repeat(2, 1fr); }
+    .grid-cols-1 { grid-template-columns: repeat(1, 1fr); }
+
+    @media (min-width: 768px) {
+      .md\:grid-cols-3 { grid-template-columns: repeat(3, 1fr); }
+      .md\:grid-cols-4 { grid-template-columns: repeat(4, 1fr); }
+      .md\:text-3xl { font-size: 1.875rem; }
+      .md\:text-4xl { font-size: 2.25rem; }
+      .md\:text-5xl { font-size: 3rem; }
+    }
+
+    /* Divider */
+    .divider {
+      width: 5rem;
+      height: 4px;
+      background: var(--elegant-gold);
+      margin: 1.5rem auto;
+    }
+
+    .divider-dashed {
+      border-top: 2px dashed var(--elegant-gold);
+      margin: 1.5rem auto;
+      max-width: 42rem;
+    }
+
+    /* Footer */
+    footer a {
+      color: rgba(255, 255, 255, 0.7);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    footer a:hover {
+      color: var(--elegant-gold);
+    }
+
+    /* Checkmark list */
+    .check-list {
+      list-style: none;
+    }
+
+    .check-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+      margin-bottom: 0.375rem;
+      font-size: 0.75rem;
+    }
+
+    .check-gold {
+      color: var(--vibrant-gold);
+      flex-shrink: 0;
+    }
+
+    .check-green {
+      color: var(--guarantee-green);
+    }
+
+    /* Modal Styles */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      background: rgba(0, 0, 0, 0.7);
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-content {
+      background: white;
+      border-radius: 1rem;
+      max-width: 48rem;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 2rem;
+      position: relative;
+      color: var(--night-blue);
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Custom Scrollbar for Modal */
+    .modal-content::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    .modal-content::-webkit-scrollbar-track {
+      background: #f3f4f6;
+      border-radius: 10px;
+    }
+
+    .modal-content::-webkit-scrollbar-thumb {
+      background: var(--elegant-gold);
+      border-radius: 10px;
+    }
+
+    .modal-content::-webkit-scrollbar-thumb:hover {
+      background: var(--vibrant-gold);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1.5rem;
+      right: 1.5rem;
+      background: none;
+      border: none;
+      font-size: 2rem;
+      color: #9ca3af;
+      cursor: pointer;
+      line-height: 1;
+      transition: all 0.2s ease;
+      width: 2rem;
+      height: 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+    }
+
+    .modal-close:hover {
+      color: #4b5563;
+      background: #f3f4f6;
+    }
+
+    .modal-title {
+      font-size: 1.875rem;
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      color: var(--night-blue);
+      margin-bottom: 1.5rem;
+      padding-right: 2rem;
+    }
+
+    .modal-section {
+      margin-bottom: 1.5rem;
+    }
+
+    .modal-section h3 {
+      font-size: 1.125rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: var(--mystic-purple);
+    }
+
+    .modal-section p,
+    .modal-section li {
+      font-size: 0.875rem;
+      line-height: 1.6;
+      color: #4b5563;
+      margin-bottom: 0.5rem;
+    }
+
+    .modal-section ul {
+      list-style-type: disc;
+      padding-left: 1.5rem;
+    }
+  </style>
+</head>
+<body>
+  <!-- WhatsApp Button -->
+  <a href="https://wa.me/557588008035?text=Olá! Tenho dúvidas sobre o Mapa Astral da Alma" target="_blank" rel="noopener noreferrer" class="whatsapp-button">
+    <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+  </a>
+
+  <!-- SECTION 1: HERO -->
+  <section class="hero-gradient min-h-screen relative flex flex-col items-center justify-center section-padding" style="color: white;">
+    <!-- Stars -->
+    <div class="stars-container">
+      <div class="star" style="left: 10%; top: 20%; animation-delay: 0s;"></div>
+      <div class="star" style="left: 25%; top: 40%; animation-delay: 0.5s;"></div>
+      <div class="star" style="left: 45%; top: 15%; animation-delay: 1s;"></div>
+      <div class="star" style="left: 65%; top: 35%; animation-delay: 1.5s;"></div>
+      <div class="star" style="left: 80%; top: 25%; animation-delay: 2s;"></div>
+      <div class="star" style="left: 15%; top: 60%; animation-delay: 0.3s;"></div>
+      <div class="star" style="left: 35%; top: 75%; animation-delay: 0.8s;"></div>
+      <div class="star" style="left: 55%; top: 55%; animation-delay: 1.3s;"></div>
+      <div class="star" style="left: 75%; top: 70%; animation-delay: 1.8s;"></div>
+      <div class="star" style="left: 90%; top: 50%; animation-delay: 2.3s;"></div>
+    </div>
+
+    <!-- Black Friday Banner -->
+    <div style="position: absolute; top: 0; left: 0; right: 0; background: linear-gradient(to right, var(--urgency-red), black, var(--urgency-red)); padding: 0.5rem; text-align: center;">
+      <p class="text-sm font-bold animate-pulse">&#128293; BLACK FRIDAY - 91% OFF &#128293;</p>
+    </div>
+
+    <div class="container-max text-center z-10" style="margin-top: 2rem;">
+      <!-- Badge -->
+      <div class="inline-block animate-pulse mb-4" style="background: linear-gradient(to right, var(--urgency-red), var(--vibrant-gold)); color: white; padding: 0.25rem 1rem; border-radius: 9999px; font-size: 0.875rem; font-weight: 700;">
+        BLACK FRIDAY 2025
+      </div>
+
+      <!-- Moon Icon -->
+      <div class="text-5xl mb-4 animate-float">&#127769;</div>
+
+      <!-- Headline -->
+      <h1 class="font-playfair text-3xl md:text-4xl font-bold mb-4" style="line-height: 1.2;">
+        Descubra A Linguagem Secreta<br>da Sua Alma Escrita nas Estrelas
+      </h1>
+
+      <!-- Sub-headline -->
+      <p class="text-lg mb-6 opacity-90" style="max-width: 42rem; margin: 0 auto 1.5rem;">
+        O único Mapa Astral profissional com precisão de graus exatos, disponível em 3 idiomas
+      </p>
+
+      <!-- Badges -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6" style="max-width: 36rem; margin: 0 auto 1.5rem;">
+        <div class="trust-badge">&#127758; 3 IDIOMAS</div>
+        <div class="trust-badge">&#9889; GRAUS EXATOS</div>
+        <div class="trust-badge">&#128214; 70+ PÁGINAS</div>
+        <div class="trust-badge">&#9989; 7 DIAS</div>
+      </div>
+
+      <!-- CTA Button -->
+      <a href="https://pay.kiwify.com.br/erVcsr6" target="_blank" rel="noopener noreferrer" class="cta-button mb-6">
+        <span class="text-lg">&#128293; QUERO MEU MAPA AGORA</span><br>
+        <span class="text-sm">R$ 97 à vista ou 12x de R$ 10,03</span>
+      </a>
+
+      <!-- Trust Indicators -->
+      <div class="flex flex-wrap justify-center gap-4 text-sm opacity-80 mb-4">
+        <span>&#128274; Pagamento Seguro</span>
+        <span>&#11088; 10.374+ clientes</span>
+        <span>&#128231; Entrega 48h</span>
+        <span>&#9989; Garantia 7 dias</span>
+      </div>
+
+      <!-- Payment Methods -->
+      <div class="flex flex-wrap justify-center gap-3">
+        <div style="background: rgba(255,255,255,0.1); padding: 0.375rem 0.75rem; border-radius: 0.5rem; font-size: 0.75rem;">
+          <span style="color: #4ade80; font-weight: 700;">PIX</span> à vista
+        </div>
+        <div style="background: rgba(255,255,255,0.1); padding: 0.375rem 0.75rem; border-radius: 0.5rem; font-size: 0.75rem;">
+          &#128179; 12x cartão
+        </div>
+        <div style="background: rgba(255,255,255,0.1); padding: 0.375rem 0.75rem; border-radius: 0.5rem; font-size: 0.75rem;">
+          Visa • Master • Elo
+        </div>
+      </div>
+
+      <!-- Scroll Indicator -->
+      <div class="mt-8 animate-bounce-gentle">
+        <span class="opacity-60 text-sm">&#128071; Role para descobrir mais</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: PAIN IDENTIFICATION -->
+  <section class="section-light section-padding">
+    <div class="container-max">
+      <h2 class="font-playfair text-2xl md:text-3xl font-bold text-center mb-6" style="color: var(--night-blue);">
+        VOCÊ JÁ SENTIU QUE...
+      </h2>
+
+      <div style="max-width: 42rem; margin: 0 auto;">
+        <div class="pain-card">&#128204; Existe algo maior te guiando, mas não sabe exatamente o quê?</div>
+        <div class="pain-card">&#128204; Algumas pessoas "nascem com sorte" e você quer entender seu próprio caminho?</div>
+        <div class="pain-card">&#128204; Relacionamentos repetem os mesmos padrões e você não sabe por quê?</div>
+        <div class="pain-card">&#128204; Há talentos dentro de você esperando para despertar?</div>
+        <div class="pain-card">&#128204; Decisões importantes te paralisam por medo de errar?</div>
+        <div class="pain-card">&#128204; Você nasceu para algo maior mas ainda não descobriu o quê?</div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- Statement -->
+      <div class="text-center max-w-xl mx-auto p-4 rounded-xl" style="background: linear-gradient(135deg, var(--night-blue), var(--deep-purple)); border: 1px solid rgba(212, 165, 116, 0.3);">
+        <p class="text-lg font-semibold" style="color: white; line-height: 1.8;">
+          Você NÃO está perdida.<br><br>
+          Você apenas ainda NÃO leu o manual da sua alma.<br><br>
+          <span class="text-gradient-gold font-bold">Está escrito nas estrelas.</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: DIFFERENTIATION -->
+  <section class="section-dark section-padding">
+    <div class="container-max">
+      <h2 class="font-playfair text-2xl md:text-3xl font-bold text-center mb-6">
+        Por Que o Mapa Astral da Alma<br>É Diferente de Tudo Que Você Já Viu?
+      </h2>
+
+      <!-- Comparison Table -->
+      <div style="background: linear-gradient(135deg, #111827, black); border-radius: 1rem; padding: 1rem; max-width: 32rem; margin: 0 auto 1.5rem; border: 2px solid var(--elegant-gold);">
+        <h3 class="font-bold text-center mb-3" style="color: var(--vibrant-gold);">&#128081; COMPARAÇÃO RÁPIDA</h3>
+        <table class="comparison-table">
+          <thead>
+            <tr>
+              <th style="text-align: left; color: rgba(255,255,255,0.7);"></th>
+              <th style="color: rgba(255,255,255,0.7);">Outros</th>
+              <th><span class="text-gradient-gold font-bold">MAPA DA ALMA</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td style="color: rgba(255,255,255,0.8);">Páginas</td><td style="color: rgba(255,255,255,0.5);">10-30</td><td style="color: var(--vibrant-gold);">70+</td></tr>
+            <tr><td style="color: rgba(255,255,255,0.8);">Precisão</td><td style="color: rgba(255,255,255,0.5);">Signo</td><td style="color: var(--vibrant-gold);">Graus</td></tr>
+            <tr><td style="color: rgba(255,255,255,0.8);">Aspectos</td><td style="color: var(--urgency-red);">&#10060;</td><td style="color: var(--guarantee-green);">&#10003;</td></tr>
+            <tr><td style="color: rgba(255,255,255,0.8);">12 Casas</td><td style="color: var(--urgency-red);">&#10060;</td><td style="color: var(--guarantee-green);">&#10003;</td></tr>
+            <tr><td style="color: rgba(255,255,255,0.8);">Visual HD</td><td style="color: var(--urgency-red);">&#10060;</td><td style="color: var(--guarantee-green);">&#10003;</td></tr>
+            <tr><td style="color: rgba(255,255,255,0.8);">Idiomas</td><td style="color: rgba(255,255,255,0.5);">1</td><td style="color: var(--vibrant-gold);">3</td></tr>
+            <tr><td style="color: rgba(255,255,255,0.8);">Revisão</td><td style="color: rgba(255,255,255,0.5);">Auto</td><td style="color: var(--vibrant-gold);">Astrólogo</td></tr>
+            <tr><td style="color: rgba(255,255,255,0.8);">Garantia</td><td style="color: var(--urgency-red);">&#10060;</td><td style="color: var(--vibrant-gold);">7 dias</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Accordion Features -->
+      <div style="max-width: 42rem; margin: 0 auto;">
+        <div class="accordion-item" onclick="this.classList.toggle('active')">
+          <button class="accordion-trigger">
+            <span>&#9889; PRECISÃO DE GRAUS EXATOS</span>
+            <span>+</span>
+          </button>
+          <div class="accordion-content">
+            <p class="mb-3">Enquanto outros dizem apenas "Sol em Áries", você descobre:</p>
+            <p class="font-semibold mb-3" style="color: var(--mystic-purple);">"Sol a 23°47' de Áries na Casa 10"</p>
+            <p class="mb-3">Essa precisão muda TUDO na interpretação.</p>
+            <p>É a diferença entre saber que nasceu "no Brasil" e saber que nasceu em "Santo Antônio de Jesus, Bahia, às 14h37 de 15 de março".</p>
+            <p class="mt-3 font-semibold">A precisão revela seu MAPA REAL.</p>
+          </div>
+        </div>
+
+        <div class="accordion-item" onclick="this.classList.toggle('active')">
+          <button class="accordion-trigger">
+            <span>&#127758; ÚNICO EM 3 IDIOMAS</span>
+            <span>+</span>
+          </button>
+          <div class="accordion-content">
+            <p class="font-semibold mb-3" style="color: var(--mystic-purple);">EXCLUSIVIDADE TOTAL:</p>
+            <p class="mb-3">Escolha receber seu mapa em:</p>
+            <ul class="mb-4">
+              <li>&#127463;&#127479; Português (Brasil)</li>
+              <li>&#127482;&#127480; English (International)</li>
+              <li>&#127466;&#127480; Español (Internacional)</li>
+            </ul>
+            <p class="mb-2">Perfeito para:</p>
+            <ul>
+              <li>&#10003; Presentear família no exterior</li>
+              <li>&#10003; Brasileiros vivendo fora</li>
+              <li>&#10003; Profissionais internacionais</li>
+              <li>&#10003; Compartilhar com parceiro estrangeiro</li>
+            </ul>
+            <p class="mt-4 font-bold" style="color: var(--urgency-red);">NENHUM outro mapa astral oferece isso!</p>
+          </div>
+        </div>
+
+        <div class="accordion-item" onclick="this.classList.toggle('active')">
+          <button class="accordion-trigger">
+            <span>&#128214; 70+ PÁGINAS DE PROFUNDIDADE REAL</span>
+            <span>+</span>
+          </button>
+          <div class="accordion-content">
+            <p class="mb-3">Não é um "resuminho" genérico.<br>É um LIVRO sobre sua alma.</p>
+            <p class="mb-2">Clientes relatam:</p>
+            <ul class="italic">
+              <li>"Leio há 3 anos e sempre descubro algo novo"</li>
+              <li>"É como um manual que evolui comigo"</li>
+              <li>"Cada fase da vida, uma página faz sentido"</li>
+            </ul>
+            <p class="mt-4 font-semibold">Você não recebe informação descartável.<br>Você recebe um DOCUMENTO VITALÍCIO.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: VALUE STACK -->
+  <section class="section-light section-padding">
+    <div class="container-max">
+      <div class="text-center mb-6">
+        <span class="inline-block px-4 py-1 rounded-full text-sm font-bold mb-3" style="background: linear-gradient(to right, var(--night-blue), var(--deep-purple)); color: white;">PACOTE COMPLETO</span>
+        <h2 class="font-playfair text-2xl md:text-3xl font-bold" style="color: var(--night-blue);">
+          O Que Está Incluído no Seu<br>
+          <span style="background: linear-gradient(to right, var(--mystic-purple), var(--deep-purple)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Mapa Astral da Alma</span>
+        </h2>
+      </div>
+
+      <!-- Stack Items -->
+      <div style="max-width: 42rem; margin: 0 auto;">
+        <!-- Item 1 -->
+        <div class="value-card">
+          <div class="number-badge">1</div>
+          <div style="margin-left: 2rem;">
+            <h3 class="font-bold mb-2 text-sm" style="color: white;">RELATÓRIO MAPA DA ALMA COMPLETO</h3>
+            <ul class="check-list" style="color: rgba(255,255,255,0.8);">
+              <li><span class="check-gold">&#10003;</span> 70+ páginas de análise profunda</li>
+              <li><span class="check-gold">&#10003;</span> Todos os 10 planetas interpretados</li>
+              <li><span class="check-gold">&#10003;</span> 12 casas astrológicas detalhadas</li>
+              <li><span class="check-gold">&#10003;</span> Aspectos harmônicos e desafiadores</li>
+              <li><span class="check-gold">&#10003;</span> Nodos Lunares (missão evolutiva)</li>
+              <li><span class="check-gold">&#10003;</span> Metodologia Luz & Sombra</li>
+            </ul>
+            <div class="text-right mt-3">
+              <span style="background: linear-gradient(to right, var(--vibrant-gold), var(--elegant-gold)); color: var(--night-blue); font-weight: 700; padding: 0.25rem 0.75rem; border-radius: 0.5rem; font-size: 0.875rem;">R$ 397,00</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 2 -->
+        <div class="value-card">
+          <div class="number-badge">2</div>
+          <div style="margin-left: 2rem;">
+            <h3 class="font-bold mb-2 text-sm" style="color: white;">MANDALA PERSONALIZADA EM ALTA RESOLUÇÃO</h3>
+            <ul class="check-list" style="color: rgba(255,255,255,0.8);">
+              <li><span class="check-gold">&#10003;</span> Mapa visual colorido profissional</li>
+              <li><span class="check-gold">&#10003;</span> Qualidade HD para impressão</li>
+              <li><span class="check-gold">&#10003;</span> Design limpo e interpretável</li>
+              <li><span class="check-gold">&#10003;</span> Pronto para emoldurar</li>
+              <li><span class="check-gold">&#10003;</span> Símbolo único da sua alma</li>
+            </ul>
+            <div class="text-right mt-3">
+              <span style="background: linear-gradient(to right, var(--vibrant-gold), var(--elegant-gold)); color: var(--night-blue); font-weight: 700; padding: 0.25rem 0.75rem; border-radius: 0.5rem; font-size: 0.875rem;">R$ 97,00</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 3 -->
+        <div class="value-card">
+          <div class="number-badge">3</div>
+          <div style="margin-left: 2rem;">
+            <h3 class="font-bold mb-2 text-sm" style="color: white;">TABELA DE ASPECTOS DETALHADA</h3>
+            <ul class="check-list" style="color: rgba(255,255,255,0.8);">
+              <li><span class="check-gold">&#10003;</span> Todos os aspectos identificados</li>
+              <li><span class="check-gold">&#10003;</span> Orbes exatas (grau de intensidade)</li>
+              <li><span class="check-gold">&#10003;</span> Interpretação de cada aspecto</li>
+              <li><span class="check-gold">&#10003;</span> Como usar aspectos a seu favor</li>
+              <li><span class="check-gold">&#10003;</span> Referência rápida profissional</li>
+            </ul>
+            <div class="text-right mt-3">
+              <span style="background: linear-gradient(to right, var(--vibrant-gold), var(--elegant-gold)); color: var(--night-blue); font-weight: 700; padding: 0.25rem 0.75rem; border-radius: 0.5rem; font-size: 0.875rem;">R$ 67,00</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 4 -->
+        <div class="value-card">
+          <div class="number-badge">4</div>
+          <div style="margin-left: 2rem;">
+            <h3 class="font-bold mb-2 text-sm" style="color: white;">GUIA PRÁTICO "COMO USAR SEU MAPA"</h3>
+            <ul class="check-list" style="color: rgba(255,255,255,0.8);">
+              <li><span class="check-gold">&#10003;</span> Interpretação passo a passo</li>
+              <li><span class="check-gold">&#10003;</span> Aplicação nas decisões diárias</li>
+              <li><span class="check-gold">&#10003;</span> Exercícios de autoconhecimento</li>
+              <li><span class="check-gold">&#10003;</span> Como consultar o mapa</li>
+              <li><span class="check-gold">&#10003;</span> Glossário de termos astrológicos</li>
+            </ul>
+            <div class="text-right mt-3">
+              <span style="background: linear-gradient(to right, var(--vibrant-gold), var(--elegant-gold)); color: var(--night-blue); font-weight: 700; padding: 0.25rem 0.75rem; border-radius: 0.5rem; font-size: 0.875rem;">R$ 47,00</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 5 -->
+        <div class="value-card">
+          <div class="number-badge">5</div>
+          <div style="margin-left: 2rem;">
+            <h3 class="font-bold mb-2 text-sm" style="color: white;">ACESSO DIGITAL VITALÍCIO</h3>
+            <ul class="check-list" style="color: rgba(255,255,255,0.8);">
+              <li><span class="check-gold">&#10003;</span> PDF de alta qualidade</li>
+              <li><span class="check-gold">&#10003;</span> Download ilimitado</li>
+              <li><span class="check-gold">&#10003;</span> Acesso para sempre</li>
+              <li><span class="check-gold">&#10003;</span> Sem mensalidade ou renovação</li>
+              <li><span class="check-gold">&#10003;</span> Consulte quando quiser</li>
+            </ul>
+            <div class="text-right mt-3">
+              <span style="background: linear-gradient(to right, var(--vibrant-gold), var(--elegant-gold)); color: var(--night-blue); font-weight: 700; padding: 0.25rem 0.75rem; border-radius: 0.5rem; font-size: 0.875rem;">R$ 27,00</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 6 -->
+        <div class="value-card">
+          <div class="number-badge">6</div>
+          <div style="margin-left: 2rem;">
+            <h3 class="font-bold mb-2 text-sm" style="color: white;">VERSÃO PARA CELULAR OTIMIZADA</h3>
+            <ul class="check-list" style="color: rgba(255,255,255,0.8);">
+              <li><span class="check-gold">&#10003;</span> Layout responsivo para mobile</li>
+              <li><span class="check-gold">&#10003;</span> Leitura confortável no smartphone</li>
+              <li><span class="check-gold">&#10003;</span> Leve para qualquer lugar</li>
+              <li><span class="check-gold">&#10003;</span> Consulta rápida a qualquer momento</li>
+            </ul>
+            <div class="text-right mt-3">
+              <span style="background: linear-gradient(to right, var(--vibrant-gold), var(--elegant-gold)); color: var(--night-blue); font-weight: 700; padding: 0.25rem 0.75rem; border-radius: 0.5rem; font-size: 0.875rem;">R$ 37,00</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="divider-dashed"></div>
+
+      <!-- Bonuses -->
+      <div style="max-width: 42rem; margin: 0 auto;">
+        <div class="text-center mb-4">
+          <span class="inline-block px-4 py-1 rounded-full text-sm font-bold animate-pulse" style="background: linear-gradient(to right, var(--urgency-red), var(--vibrant-gold)); color: white;">&#127873; BÔNUS BLACK FRIDAY</span>
+        </div>
+
+        <div class="bonus-card">
+          <div>
+            <p class="font-semibold text-sm" style="color: white;">&#10024; Mapa de Compatibilidade Amorosa</p>
+            <p class="text-xs" style="color: rgba(255,255,255,0.7);">Descubra seu tipo ideal e dinâmicas relacionais</p>
+          </div>
+          <div class="text-right">
+            <p class="text-xs line-through" style="color: var(--vibrant-gold); opacity: 0.6;">R$ 127,00</p>
+            <p class="text-xs font-bold" style="color: var(--guarantee-green);">GRÁTIS</p>
+          </div>
+        </div>
+
+        <div class="bonus-card">
+          <div>
+            <p class="font-semibold text-sm" style="color: white;">&#10024; Guia de Vocação Profissional</p>
+            <p class="text-xs" style="color: rgba(255,255,255,0.7);">Identifique talentos e caminhos de carreira</p>
+          </div>
+          <div class="text-right">
+            <p class="text-xs line-through" style="color: var(--vibrant-gold); opacity: 0.6;">R$ 97,00</p>
+            <p class="text-xs font-bold" style="color: var(--guarantee-green);">GRÁTIS</p>
+          </div>
+        </div>
+
+        <div class="bonus-card">
+          <div>
+            <p class="font-semibold text-sm" style="color: white;">&#10024; Suporte Email 30 Dias</p>
+            <p class="text-xs" style="color: rgba(255,255,255,0.7);">Tire dúvidas com astrólogos</p>
+          </div>
+          <div class="text-right">
+            <p class="text-xs line-through" style="color: var(--vibrant-gold); opacity: 0.6;">R$ 70,00</p>
+            <p class="text-xs font-bold" style="color: var(--guarantee-green);">GRÁTIS</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Value Box -->
+      <div style="background: linear-gradient(135deg, black, #111827, black); border: 4px solid var(--vibrant-gold); border-radius: 1rem; padding: 1.25rem; max-width: 32rem; margin: 1.5rem auto 0; text-align: center; position: relative; overflow: hidden;">
+        <div style="position: absolute; top: -0.25rem; right: -2rem; background: var(--urgency-red); color: white; font-size: 0.75rem; font-weight: 700; padding: 0.25rem 2rem; transform: rotate(45deg);">BLACK FRIDAY</div>
+        <p style="color: rgba(255,255,255,0.6); font-size: 0.75rem; margin-bottom: 0.25rem;">VALOR TOTAL: <span class="line-through">R$ 1.120,00</span></p>
+        <p class="text-gradient-gold text-4xl font-bold mb-1">R$ 97</p>
+        <p style="color: rgba(255,255,255,0.8); font-size: 0.875rem; margin-bottom: 0.5rem;">à vista ou 12x de R$ 10,03</p>
+        <div style="background: rgba(220, 38, 38, 0.2); border: 1px solid var(--urgency-red); border-radius: 0.5rem; padding: 0.5rem;">
+          <p style="color: var(--urgency-red); font-weight: 700; font-size: 0.875rem;">&#128293; ECONOMIZE R$ 1.023 (91% OFF) &#128293;</p>
+        </div>
+      </div>
+
+      <!-- Price Comparison -->
+      <div class="text-center mt-6 text-sm" style="color: #4b5563;">
+        <p class="mb-2">Menos que o preço de:</p>
+        <p>&#9749; 10 cafés no Starbucks | &#127829; 1 pizza delivery | &#127916; 2 ingressos de cinema</p>
+        <p class="font-semibold mt-2" style="color: var(--mystic-purple);">Mas você usa pela VIDA TODA.</p>
+      </div>
+
+      <a href="https://pay.kiwify.com.br/erVcsr6" target="_blank" rel="noopener noreferrer" class="cta-button mt-8">
+        <span class="text-lg">&#128293; QUERO MEU MAPA AGORA</span><br>
+        <span class="text-sm">R$ 97 à vista ou 12x de R$ 10,03</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- SECTION 5: SOCIAL PROOF -->
+  <section class="section-purple section-padding">
+    <div class="container-max">
+      <h2 class="font-playfair text-2xl md:text-3xl font-bold text-center mb-6">
+        Por Que 10.374+ Pessoas<br>Confiam no Mapa Astral da Alma
+      </h2>
+
+      <!-- Stats Grid -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6" style="max-width: 42rem; margin: 0 auto 1.5rem;">
+        <div class="stat-card">
+          <p class="text-xl font-bold text-gradient-gold">10.374+</p>
+          <p class="text-xs" style="color: rgba(255,255,255,0.8);">mapas entregues</p>
+        </div>
+        <div class="stat-card">
+          <p class="text-xl font-bold text-gradient-gold">98%</p>
+          <p class="text-xs" style="color: rgba(255,255,255,0.8);">satisfação</p>
+        </div>
+        <div class="stat-card">
+          <p class="text-xl font-bold text-gradient-gold">4.9/5</p>
+          <p class="text-xs" style="color: rgba(255,255,255,0.8);">estrelas</p>
+        </div>
+        <div class="stat-card">
+          <p class="text-xl font-bold text-gradient-gold">15+</p>
+          <p class="text-xs" style="color: rgba(255,255,255,0.8);">anos experiência</p>
+        </div>
+      </div>
+
+      <!-- Testimonials -->
+      <div style="max-width: 42rem; margin: 0 auto;">
+        <div class="testimonial-card">
+          <div style="color: var(--vibrant-gold); font-size: 0.875rem; margin-bottom: 0.5rem;">★★★★★</div>
+          <h4 class="font-bold text-sm mb-1">"A precisão dos graus mudou tudo"</h4>
+          <p class="text-xs italic mb-3" style="color: #4b5563;">"Já tinha feito mapa gratuito antes. Mas quando vi meu Sol a 28° de Escorpião, TUDO fez sentido. Os 28° explicam PERFEITAMENTE minha personalidade!"</p>
+          <div class="text-xs" style="border-top: 1px solid #e5e7eb; padding-top: 0.5rem;">
+            <p class="font-semibold">Carla R.</p>
+            <p style="color: #6b7280;">Designer, 32 anos • São Paulo, SP</p>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div style="color: var(--vibrant-gold); font-size: 0.875rem; margin-bottom: 0.5rem;">★★★★★</div>
+          <h4 class="font-bold text-sm mb-1">"50 páginas que valem ouro"</h4>
+          <p class="text-xs italic mb-3" style="color: #4b5563;">"Não é um 'resuminho'. É um LIVRO sobre mim. Leio há 2 anos e sempre encontro algo novo dependendo do que estou vivendo. Melhor investimento de R$ 97 que já fiz!"</p>
+          <div class="text-xs" style="border-top: 1px solid #e5e7eb; padding-top: 0.5rem;">
+            <p class="font-semibold">Roberto F.</p>
+            <p style="color: #6b7280;">Empresário, 45 anos • Belo Horizonte, MG</p>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div style="color: var(--vibrant-gold); font-size: 0.875rem; margin-bottom: 0.5rem;">★★★★★</div>
+          <h4 class="font-bold text-sm mb-1">"Presenteei minha mãe em espanhol"</h4>
+          <p class="text-xs italic mb-3" style="color: #4b5563;">"Minha mãe mora na Espanha há 10 anos. Poder enviar o mapa dela em ESPANHOL foi PERFEITO. Ela chorou de emoção lendo sobre a missão de vida dela. Melhor presente que já dei!"</p>
+          <div class="text-xs" style="border-top: 1px solid #e5e7eb; padding-top: 0.5rem;">
+            <p class="font-semibold">Juliana M.</p>
+            <p style="color: #6b7280;">Advogada, 38 anos • Curitiba, PR</p>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div style="color: var(--vibrant-gold); font-size: 0.875rem; margin-bottom: 0.5rem;">★★★★★</div>
+          <h4 class="font-bold text-sm mb-1">"Mudei de carreira seguindo o mapa"</h4>
+          <p class="text-xs italic mb-3" style="color: #4b5563;">"O Mapa da Alma revelou talentos criativos que eu ignorava há anos. Trabalhei 12 anos em TI odiando. Hoje sou designer gráfica e NUNCA fui tão realizada!"</p>
+          <div class="text-xs" style="border-top: 1px solid #e5e7eb; padding-top: 0.5rem;">
+            <p class="font-semibold">Patrícia S.</p>
+            <p style="color: #6b7280;">Designer, 36 anos • Rio de Janeiro, RJ</p>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div style="color: var(--vibrant-gold); font-size: 0.875rem; margin-bottom: 0.5rem;">★★★★★</div>
+          <h4 class="font-bold text-sm mb-1">"Salvou meu relacionamento"</h4>
+          <p class="text-xs italic mb-3" style="color: #4b5563;">"Descobri porque eu e meu marido brigávamos tanto. O mapa mostrou incompatibilidades que aprendi a trabalhar. 3 anos depois, nosso casamento está MUITO melhor!"</p>
+          <div class="text-xs" style="border-top: 1px solid #e5e7eb; padding-top: 0.5rem;">
+            <p class="font-semibold">Ana Paula T.</p>
+            <p style="color: #6b7280;">Terapeuta, 42 anos • Florianópolis, SC</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Credentials Box -->
+      <div style="background: linear-gradient(135deg, black, #111827, black); border: 2px solid var(--vibrant-gold); padding: 1.25rem; border-radius: 1rem; max-width: 42rem; margin: 1.5rem auto 0; position: relative; overflow: hidden;">
+        <div style="position: absolute; top: 0; left: 0; width: 8rem; height: 8rem; background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), transparent); border-radius: 0 0 100% 0;"></div>
+        <h3 class="font-bold text-lg mb-3 text-center">
+          <span class="text-gradient-gold">&#127891; CRIADO POR ESPECIALISTAS CERTIFICADOS</span>
+        </h3>
+        <ul style="color: rgba(255,255,255,0.9); font-size: 0.875rem;">
+          <li class="flex items-center gap-2 mb-2"><span style="color: var(--vibrant-gold);">&#10003;</span> 15+ anos de experiência em astrologia</li>
+          <li class="flex items-center gap-2 mb-2"><span style="color: var(--vibrant-gold);">&#10003;</span> Certificação Internacional</li>
+          <li class="flex items-center gap-2 mb-2"><span style="color: var(--vibrant-gold);">&#10003;</span> 10.000+ consultas realizadas</li>
+          <li class="flex items-center gap-2"><span style="color: var(--vibrant-gold);">&#10003;</span> Metodologia Luz & Sombra (não fatalista)</li>
+        </ul>
+        <div style="margin-top: 1rem; background: rgba(255,255,255,0.1); padding: 0.75rem; border-radius: 0.75rem;">
+          <p class="text-xs italic text-center font-medium" style="color: var(--vibrant-gold);">"Cada mapa é revisado por astrólogo certificado."</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5.5: ASTROLOGERS TEAM -->
+  <section style="background: linear-gradient(to bottom, white, #f9fafb); padding: 2.5rem 1rem;">
+    <div class="container-max">
+      <!-- Header -->
+      <div class="text-center mb-8" style="max-width: 56rem; margin: 0 auto;">
+        <span class="inline-block px-4 py-1 rounded-full text-sm font-bold mb-3" style="background: linear-gradient(to right, var(--mystic-purple), var(--deep-purple)); color: white;">EXPERTISE PROFISSIONAL</span>
+        <h2 class="font-playfair text-2xl md:text-3xl font-bold mb-4" style="color: var(--night-blue);">
+          INTERPRETAÇÕES PROFISSIONAIS VALIDADAS<br />POR DÉCADAS DE EXPERIÊNCIA
+        </h2>
+        <p class="text-base mb-3" style="color: #374151; line-height: 1.6;">
+          Seu mapa astral merece mais do que algoritmos genéricos. Enquanto outros sites entregam relatórios automáticos e superficiais, nossas interpretações foram cuidadosamente desenvolvidas por três dos mais respeitados astrólogos certificados internacionalmente.
+        </p>
+        <p class="text-base" style="color: #374151; line-height: 1.6;">
+          Cada insight, cada análise, cada palavra foi elaborada com a profundidade que apenas décadas de prática e milhares de mapas estudados podem proporcionar. <strong>Não é inteligência artificial. É inteligência ancestral aplicada à sua vida.</strong>
+        </p>
+      </div>
+
+      <!-- Stats Box -->
+      <div style="background: linear-gradient(to right, var(--night-blue), var(--deep-purple)); color: white; padding: 1.5rem; border-radius: 1rem; max-width: 42rem; margin: 0 auto 2.5rem; text-align: center; border: 2px solid rgba(245, 158, 11, 0.5);">
+        <p class="text-lg font-semibold mb-3">Quando você recebe seu Mapa Astral Completo, está acessando:</p>
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <p class="text-3xl font-bold" style="color: var(--vibrant-gold);">60+</p>
+            <p class="text-sm">Anos de Experiência Combinada</p>
+          </div>
+          <div>
+            <p class="text-3xl font-bold" style="color: var(--vibrant-gold);">12.700+</p>
+            <p class="text-sm">Mapas Interpretados</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Astrologers Cards -->
+      <div class="grid md:grid-cols-3 gap-4" style="max-width: 72rem; margin: 0 auto;">
+        <!-- Astrologer 1 - Brasil -->
+        <div style="background: white; border-radius: 1rem; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1); overflow: hidden; border: 2px solid rgba(212, 165, 116, 0.3); transition: box-shadow 0.3s ease;">
+          <div style="background: linear-gradient(to right, var(--vibrant-gold), var(--elegant-gold)); padding: 1rem; text-align: center;">
+            <div style="width: 6rem; height: 6rem; margin: 0 auto; background: white; border-radius: 50%; overflow: hidden; margin-bottom: 0.5rem; border: 2px solid rgba(10, 22, 40, 0.2);">
+              <img src="images/helena.jpeg" alt="Dra. Helena Carvalho Santos" style="width: 100%; height: 100%; object-fit: cover;" />
+            </div>
+            <h3 class="font-playfair text-xl font-bold" style="color: var(--night-blue);">Dra. Helena Carvalho Santos</h3>
+            <p class="text-sm" style="color: rgba(10, 22, 40, 0.8);">Astróloga e Terapeuta Holística</p>
+          </div>
+          <div style="padding: 1.25rem;">
+            <div style="margin-bottom: 0.75rem;">
+              <p class="text-xs font-bold mb-1" style="color: var(--mystic-purple);">FORMAÇÃO:</p>
+              <ul class="text-xs" style="color: #4b5563;">
+                <li>• Pós-graduada em Astrologia Psicológica</li>
+                <li>• Astrologia Védica - Instituto Ashram</li>
+                <li>• Certificação Internacional em Astrologia Evolutiva</li>
+              </ul>
+            </div>
+            <div style="margin-bottom: 0.75rem;">
+              <p class="text-xs font-bold mb-1" style="color: var(--mystic-purple);">EXPERIÊNCIA:</p>
+              <p class="text-sm font-semibold" style="color: var(--vibrant-gold);">18 anos | 3.500+ consulentes</p>
+            </div>
+            <div>
+              <p class="text-xs font-bold mb-1" style="color: var(--mystic-purple);">ESPECIALIDADES:</p>
+              <p class="text-xs" style="color: #4b5563;">Astrologia Psicológica • Sinastria • Trânsitos</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Astrologer 2 - USA -->
+        <div style="background: white; border-radius: 1rem; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1); overflow: hidden; border: 2px solid rgba(212, 165, 116, 0.3); transition: box-shadow 0.3s ease;">
+          <div style="background: linear-gradient(to right, var(--vibrant-gold), var(--elegant-gold)); padding: 1rem; text-align: center;">
+            <div style="width: 6rem; height: 6rem; margin: 0 auto; background: white; border-radius: 50%; overflow: hidden; margin-bottom: 0.5rem; border: 2px solid rgba(10, 22, 40, 0.2);">
+              <img src="images/michael anderson.jpeg" alt="Dr. Michael Anderson" style="width: 100%; height: 100%; object-fit: cover;" />
+            </div>
+            <h3 class="font-playfair text-xl font-bold" style="color: var(--night-blue);">Dr. Michael Anderson</h3>
+            <p class="text-sm" style="color: rgba(10, 22, 40, 0.8);">Astrólogo e Conselheiro Evolucionário</p>
+          </div>
+          <div style="padding: 1.25rem;">
+            <div style="margin-bottom: 0.75rem;">
+              <p class="text-xs font-bold mb-1" style="color: var(--mystic-purple);">FORMAÇÃO:</p>
+              <ul class="text-xs" style="color: #4b5563;">
+                <li>• Mestrado - Kepler College</li>
+                <li>• Certificado ISAR CAP</li>
+                <li>• Estudos em Astrologia Helenística</li>
+              </ul>
+            </div>
+            <div style="margin-bottom: 0.75rem;">
+              <p class="text-xs font-bold mb-1" style="color: var(--mystic-purple);">EXPERIÊNCIA:</p>
+              <p class="text-sm font-semibold" style="color: var(--vibrant-gold);">22 anos | 4.200+ consulentes</p>
+            </div>
+            <div>
+              <p class="text-xs font-bold mb-1" style="color: var(--mystic-purple);">ESPECIALIDADES:</p>
+              <p class="text-xs" style="color: #4b5563;">Astrologia Evolutiva • Padrões Kármicos • Propósito da Alma</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Astrologer 3 - Spain -->
+        <div style="background: white; border-radius: 1rem; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1); overflow: hidden; border: 2px solid rgba(212, 165, 116, 0.3); transition: box-shadow 0.3s ease;">
+          <div style="background: linear-gradient(to right, var(--vibrant-gold), var(--elegant-gold)); padding: 1rem; text-align: center;">
+            <div style="width: 6rem; height: 6rem; margin: 0 auto; background: white; border-radius: 50%; overflow: hidden; margin-bottom: 0.5rem; border: 2px solid rgba(10, 22, 40, 0.2);">
+              <img src="images/isabel.jpeg" alt="Mestra Isabel Rodríguez Luna" style="width: 100%; height: 100%; object-fit: cover;" />
+            </div>
+            <h3 class="font-playfair text-xl font-bold" style="color: var(--night-blue);">Mestra Isabel Rodríguez Luna</h3>
+            <p class="text-sm" style="color: rgba(10, 22, 40, 0.8);">Astróloga e Consultora Espiritual</p>
+          </div>
+          <div style="padding: 1.25rem;">
+            <div style="margin-bottom: 0.75rem;">
+              <p class="text-xs font-bold mb-1" style="color: var(--mystic-purple);">FORMAÇÃO:</p>
+              <ul class="text-xs" style="color: #4b5563;">
+                <li>• Mestrado - Escola de Barcelona</li>
+                <li>• Diplomada em Astrologia Kármica</li>
+                <li>• Certificação em Astrologia Védica</li>
+              </ul>
+            </div>
+            <div style="margin-bottom: 0.75rem;">
+              <p class="text-xs font-bold mb-1" style="color: var(--mystic-purple);">EXPERIÊNCIA:</p>
+              <p class="text-sm font-semibold" style="color: var(--vibrant-gold);">20 anos | 5.000+ consulentes</p>
+            </div>
+            <div>
+              <p class="text-xs font-bold mb-1" style="color: var(--mystic-purple);">ESPECIALIDADES:</p>
+              <p class="text-xs" style="color: #4b5563;">Astrologia Humanista • Mapa Evolutivo • Revolução Solar</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Quote -->
+      <div style="margin-top: 2.5rem; max-width: 48rem; margin-left: auto; margin-right: auto;">
+        <div style="background: linear-gradient(to right, rgba(124, 58, 237, 0.1), rgba(26, 10, 46, 0.1)); border-left: 4px solid var(--mystic-purple); padding: 1.5rem; border-radius: 0 0.75rem 0.75rem 0;">
+          <p class="italic text-center" style="color: #374151;">
+            "Nossos especialistas dedicaram suas vidas a compreender a linguagem dos astros para que você possa compreender a linguagem da sua alma."
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: URGENCY & SCARCITY -->
+  <section class="section-black section-padding relative overflow-hidden">
+    <div style="position: absolute; inset: 0; background: radial-gradient(circle at 50% 50%, rgba(239, 68, 68, 0.1), transparent 50%);"></div>
+    <div class="container-max relative z-10">
+      <div class="text-center mb-6">
+        <span class="inline-block px-4 py-1 rounded-full text-sm font-bold mb-3 animate-pulse" style="background: var(--urgency-red); color: white;">&#128293; BLACK FRIDAY &#128293;</span>
+        <h2 class="font-playfair text-xl md:text-2xl font-bold">OFERTA TERMINA EM:</h2>
+      </div>
+
+      <!-- Countdown -->
+      <div class="text-center mb-6">
+        <div class="countdown-container">
+          <div class="countdown-item">
+            <span class="countdown-number" id="hours">23</span>
+            <span class="countdown-label">horas</span>
+          </div>
+          <span class="countdown-separator">:</span>
+          <div class="countdown-item">
+            <span class="countdown-number" id="minutes">59</span>
+            <span class="countdown-label">min</span>
+          </div>
+          <span class="countdown-separator">:</span>
+          <div class="countdown-item">
+            <span class="countdown-number" id="seconds">59</span>
+            <span class="countdown-label">seg</span>
+          </div>
+        </div>
+        <p class="text-xs mt-2" style="color: var(--vibrant-gold);">&#9200; OFERTA EXPIRA EM:</p>
+      </div>
+
+      <!-- Weekly Status -->
+      <div style="background: linear-gradient(135deg, rgba(220, 38, 38, 0.2), black); border: 2px solid var(--urgency-red); border-radius: 1rem; padding: 1rem; max-width: 32rem; margin: 0 auto; text-align: center;">
+        <p class="font-bold mb-2 text-sm" style="color: rgba(255,255,255,0.8);">&#128202; STATUS DESTA SEMANA:</p>
+        <p class="mb-2 text-sm">&#9989; 12 mapas já solicitados</p>
+        <p class="font-bold text-2xl mb-3 animate-pulse" style="color: var(--vibrant-gold);">&#9888;&#65039; RESTAM APENAS 3 VAGAS</p>
+        <div style="width: 100%; background: rgba(255,255,255,0.1); border-radius: 9999px; height: 1rem; margin-bottom: 0.75rem; overflow: hidden;">
+          <div style="background: linear-gradient(to right, var(--vibrant-gold), var(--urgency-red)); height: 1rem; border-radius: 9999px; width: 80%;" class="animate-pulse"></div>
+        </div>
+        <p class="text-xs" style="color: rgba(255,255,255,0.5);">Próxima disponibilidade: 22 de Dezembro</p>
+      </div>
+
+      <!-- Price Box -->
+      <div class="text-center mt-6">
+        <p class="text-sm line-through" style="color: rgba(255,255,255,0.5);">De R$ 1.120,00</p>
+        <p class="text-gradient-gold text-4xl md:text-5xl font-bold">R$ 97,00</p>
+        <p class="text-sm mt-1" style="color: rgba(255,255,255,0.7);">à vista ou 12x de R$ 10,03</p>
+      </div>
+
+      <p class="text-center text-xs font-semibold mt-4" style="color: var(--urgency-red);">&#9888; Após Black Friday: R$ 297,00</p>
+    </div>
+  </section>
+
+  <!-- SECTION 7: GUARANTEE -->
+  <section id="garantia" class="section-green section-padding relative overflow-hidden">
+    <div style="position: absolute; inset: 0; background: radial-gradient(circle at 30% 70%, rgba(255, 255, 255, 0.1), transparent 50%);"></div>
+    <div class="container-max relative z-10">
+      <h2 class="font-playfair text-xl md:text-2xl font-bold text-center mb-6">
+        Garantia "Revelação Total"
+      </h2>
+
+      <!-- Guarantee Seal -->
+      <div class="guarantee-seal mb-6">
+        <p class="font-bold text-xs" style="color: var(--guarantee-green);">GARANTIA</p>
+        <p class="text-2xl font-bold">7</p>
+        <p class="text-xs font-bold">DIAS</p>
+      </div>
+
+      <!-- Guarantee Box -->
+      <div style="background: linear-gradient(135deg, white, #f9fafb); color: var(--night-blue); border-radius: 1rem; padding: 1.25rem; max-width: 32rem; margin: 0 auto; border: 2px solid rgba(245, 158, 11, 0.3);">
+        <h3 class="font-bold text-lg mb-3 text-center">&#128737;&#65039; VOCÊ NÃO CORRE NENHUM RISCO</h3>
+        <p class="mb-3 text-sm">Se seu Mapa não revelar pelo menos <strong>3 PADRÕES</strong> que você reconhece como:</p>
+        <p class="text-lg font-bold text-center mb-3" style="background: linear-gradient(to right, var(--mystic-purple), var(--deep-purple)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">"Nossa, é EXATAMENTE isso!"</p>
+        <p class="mb-3 text-sm">...nos primeiros 7 dias, devolvemos:</p>
+        <ul class="mb-4 text-sm">
+          <li class="font-semibold p-2 rounded-lg mb-2" style="background: rgba(16, 185, 129, 0.1);">&#9989; 100% do seu dinheiro</li>
+        </ul>
+        <div style="background: linear-gradient(to right, var(--guarantee-green), #059669); color: white; padding: 0.75rem; border-radius: 0.75rem; text-align: center;">
+          <p class="font-bold text-lg">Você NÃO PODE PERDER.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 8: FAQ -->
+  <section id="faq" class="section-light section-padding">
+    <div class="container-max">
+      <div class="text-center mb-6">
+        <span class="inline-block px-4 py-1 rounded-full text-sm font-bold mb-3" style="background: linear-gradient(to right, var(--night-blue), var(--deep-purple)); color: white;">TIRE SUAS DÚVIDAS</span>
+        <h2 class="font-playfair text-xl md:text-2xl font-bold" style="color: var(--night-blue);">Perguntas Frequentes</h2>
+      </div>
+
+      <div style="max-width: 42rem; margin: 0 auto;">
+        <div class="faq-item" onclick="this.classList.toggle('active')">
+          <div class="faq-question">
+            <span><span class="text-gradient-gold font-bold">?</span> "Como sei que é preciso?"</span>
+            <span>+</span>
+          </div>
+          <div class="faq-answer">Usamos as mesmas efemérides (tabelas astronômicas) que observatórios profissionais. Precisão de segundos de grau.
+
+Nossos cálculos são certificados e validados por software profissional usado por astrólogos do mundo todo.</div>
+        </div>
+
+        <div class="faq-item" onclick="this.classList.toggle('active')">
+          <div class="faq-question">
+            <span><span class="text-gradient-gold font-bold">?</span> "E se eu não souber o horário exato?"</span>
+            <span>+</span>
+          </div>
+          <div class="faq-answer">É importante fornecer o horário EXATO de nascimento para garantir a precisão máxima do seu mapa.
+
+O horário exato está na certidão de nascimento ou pode ser obtido no cartório onde você foi registrado.
+
+⚠️ Importante: Horários aproximados podem comprometer a precisão do Ascendente e das Casas Astrológicas, que são elementos fundamentais da análise.
+
+Se você não tiver o horário exato, recomendamos solicitar sua certidão de nascimento atualizada antes de adquirir o mapa.</div>
+        </div>
+
+        <div class="faq-item" onclick="this.classList.toggle('active')">
+          <div class="faq-question">
+            <span><span class="text-gradient-gold font-bold">?</span> "Qual a diferença para apps gratuitos?"</span>
+            <span>+</span>
+          </div>
+          <div class="faq-answer">Apps mostram só posições básicas. Nós interpretamos o que cada posição SIGNIFICA para sua vida específica.
+
+É a diferença entre ver um termômetro marcando 38°C e um médico te explicando o que fazer com essa informação.
+
+Apps: dados brutos
+Mapa da Alma: interpretação profunda + caminhos de ação</div>
+        </div>
+
+        <div class="faq-item" onclick="this.classList.toggle('active')">
+          <div class="faq-question">
+            <span><span class="text-gradient-gold font-bold">?</span> "Quanto tempo para receber?"</span>
+            <span>+</span>
+          </div>
+          <div class="faq-answer">Entrega em até 48 horas úteis por email, em formato PDF de alta qualidade.
+
+Após o pagamento:
+1. Confirmação imediata
+2. Email com escolha do idioma
+3. Seu mapa completo em até 48h</div>
+        </div>
+
+        <div class="faq-item" onclick="this.classList.toggle('active')">
+          <div class="faq-question">
+            <span><span class="text-gradient-gold font-bold">?</span> "Posso parcelar?"</span>
+            <span>+</span>
+          </div>
+          <div class="faq-answer">SIM! Aceitamos:
+
+&#128179; 12x de R$ 10,03 (cartão)
+&#128176; PIX à vista (R$ 97,00)
+&#127974; Boleto à vista (R$ 97,00)
+
+Todos os pagamentos são 100% seguros.</div>
+        </div>
+
+        <div class="faq-item" onclick="this.classList.toggle('active')">
+          <div class="faq-question">
+            <span><span class="text-gradient-gold font-bold">?</span> "Como funciona a escolha do idioma?"</span>
+            <span>+</span>
+          </div>
+          <div class="faq-answer">Após o pagamento, você recebe email perguntando qual idioma prefere:
+
+&#127463;&#127479; Português (Brasil)
+&#127482;&#127480; English
+&#127466;&#127480; Español
+
+Seu mapa será gerado no idioma escolhido!
+
+&#128161; EXTRA: Quer em 2 idiomas? Adicione por +R$ 47</div>
+        </div>
+
+        <div class="faq-item" onclick="this.classList.toggle('active')">
+          <div class="faq-question">
+            <span><span class="text-gradient-gold font-bold">?</span> "E a garantia, como funciona?"</span>
+            <span>+</span>
+          </div>
+          <div class="faq-answer">Se nos primeiros 7 dias você não reconhecer pelo menos 3 padrões como "é exatamente isso!", devolvemos:
+
+&#9989; 100% do seu dinheiro
+
+Sem burocracia. Sem perguntas. Basta enviar um email.</div>
+        </div>
+      </div>
+
+      <a href="https://pay.kiwify.com.br/erVcsr6" target="_blank" rel="noopener noreferrer" class="cta-button mt-8">
+        <span class="text-lg">&#128293; QUERO MEU MAPA AGORA</span><br>
+        <span class="text-sm">R$ 97 à vista ou 12x de R$ 10,03</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- SECTION 9: FINAL CTA -->
+  <section id="checkout" class="section-dark section-padding relative">
+    <div class="stars-container">
+      <div class="star" style="left: 20%; top: 30%; animation-delay: 0.2s;"></div>
+      <div class="star" style="left: 70%; top: 20%; animation-delay: 0.7s;"></div>
+      <div class="star" style="left: 40%; top: 60%; animation-delay: 1.2s;"></div>
+      <div class="star" style="left: 80%; top: 70%; animation-delay: 1.7s;"></div>
+    </div>
+
+    <div class="container-max relative z-10">
+      <!-- Black Friday Header -->
+      <div class="text-center mb-6">
+        <span class="inline-block px-6 py-2 rounded-full text-sm font-bold mb-4 animate-pulse" style="background: linear-gradient(to right, var(--urgency-red), var(--vibrant-gold)); color: white;">&#128293; ÚLTIMA CHANCE - BLACK FRIDAY &#128293;</span>
+        <h2 class="font-playfair text-xl md:text-2xl font-bold">
+          Sua Alma Está Chamando.<br>Está na Hora de Responder.
+        </h2>
+      </div>
+
+      <div class="text-center mb-6" style="max-width: 28rem; margin: 0 auto; color: rgba(255,255,255,0.9);">
+        <p class="mb-3 text-sm">Imagine acordar amanhã sabendo:</p>
+        <ul class="text-left text-sm mb-3">
+          <li>&#10003; Qual é seu verdadeiro propósito</li>
+          <li>&#10003; Seus talentos únicos</li>
+          <li>&#10003; Os melhores momentos para decisões</li>
+          <li>&#10003; Como melhorar relacionamentos</li>
+        </ul>
+        <p class="font-semibold text-sm">É o que 10.374 pessoas já descobriram.</p>
+      </div>
+
+      <!-- Summary Box -->
+      <div style="background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); padding: 1rem; border-radius: 1rem; max-width: 28rem; margin: 0 auto 1.5rem;">
+        <ul class="grid grid-cols-2 gap-1 text-xs">
+          <li>&#9989; 70+ páginas</li>
+          <li>&#9989; Mandala HD</li>
+          <li>&#9989; Tabela aspectos</li>
+          <li>&#9989; Guia prático</li>
+          <li>&#9989; 3 idiomas</li>
+          <li>&#9989; Acesso vitalício</li>
+          <li>&#9989; 3 bônus (R$ 294)</li>
+          <li>&#9989; Garantia 7 dias</li>
+        </ul>
+        <p class="text-center mt-3 text-xs line-through" style="color: rgba(255,255,255,0.6);">VALOR TOTAL: R$ 1.120</p>
+      </div>
+
+      <!-- Price -->
+      <div class="text-center mb-4">
+        <p class="text-sm line-through" style="color: rgba(255,255,255,0.5);">De R$ 1.120,00</p>
+        <p class="text-gradient-gold text-4xl md:text-5xl font-bold">R$ 97,00</p>
+        <p class="text-sm" style="color: rgba(255,255,255,0.8);">à vista ou 12x de R$ 10,03</p>
+      </div>
+
+      <!-- Countdown -->
+      <div class="text-center mb-4">
+        <div class="countdown-container">
+          <div class="countdown-item">
+            <span class="countdown-number" id="hours2">23</span>
+            <span class="countdown-label">horas</span>
+          </div>
+          <span class="countdown-separator">:</span>
+          <div class="countdown-item">
+            <span class="countdown-number" id="minutes2">59</span>
+            <span class="countdown-label">min</span>
+          </div>
+          <span class="countdown-separator">:</span>
+          <div class="countdown-item">
+            <span class="countdown-number" id="seconds2">59</span>
+            <span class="countdown-label">seg</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Urgency Alert -->
+      <div style="background: linear-gradient(to right, rgba(220, 38, 38, 0.3), rgba(245, 158, 11, 0.3)); border: 1px solid var(--urgency-red); border-radius: 0.75rem; padding: 0.75rem; text-align: center; max-width: 24rem; margin: 0 auto 1rem;" class="animate-pulse">
+        <p class="font-bold text-sm">&#9888;&#65039; ÚLTIMAS 3 VAGAS - BLACK FRIDAY</p>
+      </div>
+
+      <!-- Final CTA -->
+      <a href="https://pay.kiwify.com.br/erVcsr6" target="_blank" rel="noopener noreferrer" class="cta-button">
+        <span class="text-lg">&#128293; GARANTIR MEU MAPA AGORA</span>
+      </a>
+
+      <!-- Trust Badges -->
+      <div class="flex flex-wrap justify-center gap-2 mt-4 text-xs" style="color: rgba(255,255,255,0.7);">
+        <span>&#128274; Seguro</span>
+        <span>&#9989; Garantia 7d</span>
+        <span>&#127758; 3 idiomas</span>
+        <span>&#11088; 10.374+</span>
+      </div>
+
+      <p class="text-center text-xs mt-4" style="color: rgba(255,255,255,0.5); max-width: 24rem; margin: 1rem auto 0;">&#128161; Entrega em 48h. Risco zero.</p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer style="background: var(--night-blue); color: white; padding: 2rem 1rem;">
+    <div class="container-max">
+      <div class="text-center mb-4">
+        <p class="text-xl font-playfair" style="color: var(--elegant-gold);">&#127769; MAPA ASTRAL DA ALMA</p>
+      </div>
+
+      <div class="flex flex-wrap justify-center gap-3 text-xs mb-4">
+        <a href="javascript:void(0)" onclick="openModal('modalPrivacidade')" style="cursor: pointer;">Privacidade</a>
+        <a href="javascript:void(0)" onclick="openModal('modalTermos')" style="cursor: pointer;">Termos</a>
+        <a href="#garantia">Reembolso</a>
+        <a href="#faq">FAQ</a>
+      </div>
+
+      <div class="text-center text-xs mb-4" style="color: rgba(255,255,255,0.8);">
+        <p>&#128231; astrologia.psa@gmail.com</p>
+      </div>
+
+      <div style="width: 4rem; height: 1px; background: var(--elegant-gold); margin: 0 auto 1rem;"></div>
+
+      <p class="text-center text-xs mb-4" style="color: rgba(255,255,255,0.6); max-width: 24rem; margin: 0 auto 1rem;">
+        DISCLAIMER: Produto de entretenimento e desenvolvimento pessoal. Não substitui orientação profissional.
+      </p>
+
+      <div class="text-center text-xs" style="color: rgba(255,255,255,0.5);">
+        <p>&copy; 2025 Mapa Astral da Alma</p>
+        <p class="mt-1">Desenvolvido por Mapa da Alma</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal de Privacidade -->
+  <div id="modalPrivacidade" class="modal-overlay" onclick="closeModal('modalPrivacidade')">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeModal('modalPrivacidade')">&times;</button>
+      <h2 class="modal-title">Política de Privacidade</h2>
+
+      <div class="modal-section">
+        <h3>1. Informações que Coletamos</h3>
+        <p>Para gerar seu Mapa Astral da Alma, coletamos:</p>
+        <ul>
+          <li>Nome completo</li>
+          <li>Data de nascimento</li>
+          <li>Horário de nascimento</li>
+          <li>Local de nascimento (cidade, estado, país)</li>
+          <li>Email para entrega do mapa</li>
+          <li>Informações de pagamento (processadas pela Kiwify - não armazenamos dados de cartão)</li>
+        </ul>
+      </div>
+
+      <div class="modal-section">
+        <h3>2. Como Usamos Suas Informações</h3>
+        <p>Seus dados são utilizados exclusivamente para:</p>
+        <ul>
+          <li>Calcular e gerar seu Mapa Astral personalizado</li>
+          <li>Enviar seu relatório por email</li>
+          <li>Processar seu pagamento de forma segura</li>
+          <li>Oferecer suporte técnico caso necessário</li>
+          <li>Enviar atualizações sobre seu pedido</li>
+        </ul>
+        <p><strong>NÃO vendemos, alugamos ou compartilhamos seus dados pessoais com terceiros para fins de marketing.</strong></p>
+      </div>
+
+      <div class="modal-section">
+        <h3>3. Proteção de Dados (LGPD)</h3>
+        <p>Estamos em conformidade com a Lei Geral de Proteção de Dados (LGPD - Lei nº 13.709/2018):</p>
+        <ul>
+          <li>Seus dados são armazenados em servidores seguros e criptografados</li>
+          <li>Acesso restrito apenas à equipe técnica autorizada</li>
+          <li>Retenção de dados apenas pelo período necessário</li>
+          <li>Você pode solicitar exclusão de seus dados a qualquer momento</li>
+        </ul>
+      </div>
+
+      <div class="modal-section">
+        <h3>4. Seus Direitos</h3>
+        <p>De acordo com a LGPD, você tem direito a:</p>
+        <ul>
+          <li>Confirmar a existência de tratamento de dados</li>
+          <li>Acessar seus dados</li>
+          <li>Corrigir dados incompletos, inexatos ou desatualizados</li>
+          <li>Solicitar a anonimização, bloqueio ou eliminação de dados</li>
+          <li>Solicitar portabilidade dos dados</li>
+          <li>Revogar consentimento</li>
+        </ul>
+      </div>
+
+      <div class="modal-section">
+        <h3>5. Cookies e Rastreamento</h3>
+        <p>Utilizamos cookies essenciais para:</p>
+        <ul>
+          <li>Manter sua sessão de navegação</li>
+          <li>Processar seu pagamento com segurança</li>
+          <li>Melhorar a experiência de navegação</li>
+        </ul>
+        <p>Não utilizamos cookies de terceiros para publicidade direcionada.</p>
+      </div>
+
+      <div class="modal-section">
+        <h3>6. Pagamentos Seguros</h3>
+        <p>Todos os pagamentos são processados pela <strong>Kiwify</strong>, plataforma certificada PCI-DSS.</p>
+        <p>NÃO temos acesso aos dados completos do seu cartão de crédito.</p>
+      </div>
+
+      <div class="modal-section">
+        <h3>7. Contato - Encarregado de Dados (DPO)</h3>
+        <p>Para exercer seus direitos ou esclarecer dúvidas sobre privacidade:</p>
+        <p><strong>Email:</strong> privacidade@mapaastraldalma.com.br</p>
+        <p><strong>Prazo de resposta:</strong> até 15 dias úteis</p>
+      </div>
+
+      <div class="modal-section">
+        <h3>8. Alterações nesta Política</h3>
+        <p>Podemos atualizar esta política periodicamente. Alterações significativas serão comunicadas por email.</p>
+        <p><strong>Última atualização:</strong> Janeiro de 2025</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de Termos -->
+  <div id="modalTermos" class="modal-overlay" onclick="closeModal('modalTermos')">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeModal('modalTermos')">&times;</button>
+      <h2 class="modal-title">Termos de Uso</h2>
+
+      <div class="modal-section">
+        <h3>1. Aceitação dos Termos</h3>
+        <p>Ao adquirir o Mapa Astral da Alma, você concorda com estes Termos de Uso.</p>
+        <p>Se não concordar, não finalize a compra.</p>
+      </div>
+
+      <div class="modal-section">
+        <h3>2. Descrição do Produto</h3>
+        <p>O Mapa Astral da Alma é um produto digital que inclui:</p>
+        <ul>
+          <li>Relatório em PDF com 70+ páginas de análise astrológica personalizada</li>
+          <li>Mandala astrológica personalizada em alta resolução</li>
+          <li>Tabela de aspectos detalhada</li>
+          <li>Guia prático de interpretação</li>
+          <li>Acesso digital vitalício</li>
+          <li>Versão otimizada para celular</li>
+          <li>3 bônus exclusivos (conforme descrito na página)</li>
+        </ul>
+        <p><strong>Idiomas disponíveis:</strong> Português (BR), English, Español</p>
+      </div>
+
+      <div class="modal-section">
+        <h3>3. Natureza do Produto</h3>
+        <p><strong>IMPORTANTE:</strong> O Mapa Astral da Alma é um produto de:</p>
+        <ul>
+          <li>Entretenimento</li>
+          <li>Desenvolvimento pessoal</li>
+          <li>Autoconhecimento</li>
+        </ul>
+        <p><strong>NÃO substitui:</strong></p>
+        <ul>
+          <li>Terapia psicológica ou psiquiátrica</li>
+          <li>Consultoria financeira profissional</li>
+          <li>Diagnóstico médico</li>
+          <li>Aconselhamento jurídico</li>
+        </ul>
+      </div>
+
+      <div class="modal-section">
+        <h3>4. Entrega do Produto</h3>
+        <ul>
+          <li><strong>Prazo:</strong> até 48 horas úteis após confirmação do pagamento</li>
+          <li><strong>Meio:</strong> email cadastrado no momento da compra</li>
+          <li><strong>Formato:</strong> PDF de alta qualidade</li>
+        </ul>
+        <p>Certifique-se de fornecer um email válido e verifique sua caixa de spam.</p>
+      </div>
+
+      <div class="modal-section">
+        <h3>5. Escolha do Idioma</h3>
+        <p>Após o pagamento, você receberá um email para escolher o idioma do seu mapa:</p>
+        <ul>
+          <li>Português (Brasil)</li>
+          <li>English (International)</li>
+          <li>Español (Internacional)</li>
+        </ul>
+        <p>Caso deseje receber em mais de um idioma, há custo adicional de R$ 47 por idioma extra.</p>
+      </div>
+
+      <div class="modal-section">
+        <h3>6. Garantia de 7 Dias</h3>
+        <p>Oferecemos garantia incondicional de 7 dias.</p>
+        <p><strong>Como solicitar reembolso:</strong></p>
+        <ul>
+          <li>Envie email para: suporte@mapaastraldalma.com.br</li>
+          <li>Assunto: "Solicitação de Reembolso"</li>
+          <li>Inclua: nome completo e email de compra</li>
+        </ul>
+        <p><strong>Prazo de devolução:</strong> até 7 dias úteis após a solicitação</p>
+        <p>Sem burocracia, sem perguntas incômodas.</p>
+      </div>
+
+      <div class="modal-section">
+        <h3>7. Uso Permitido</h3>
+        <p><strong>Você PODE:</strong></p>
+        <ul>
+          <li>Fazer download ilimitado do seu mapa</li>
+          <li>Imprimir para uso pessoal</li>
+          <li>Compartilhar com amigos e familiares próximos</li>
+        </ul>
+        <p><strong>Você NÃO PODE:</strong></p>
+        <ul>
+          <li>Revender o produto</li>
+          <li>Redistribuir comercialmente</li>
+          <li>Modificar e vender como seu</li>
+          <li>Publicar integralmente em sites/redes sociais públicas</li>
+        </ul>
+      </div>
+
+      <div class="modal-section">
+        <h3>8. Propriedade Intelectual</h3>
+        <p>Todo o conteúdo (textos, imagens, metodologia, design) é protegido por direitos autorais.</p>
+        <p>&copy; 2025 Mapa Astral da Alma - Todos os direitos reservados.</p>
+      </div>
+
+      <div class="modal-section">
+        <h3>9. Precisão dos Dados</h3>
+        <p>A precisão do seu mapa depende da exatidão das informações fornecidas (data, hora e local de nascimento).</p>
+        <p>Não nos responsabilizamos por interpretações imprecisas devido a dados incorretos fornecidos pelo cliente.</p>
+      </div>
+
+      <div class="modal-section">
+        <h3>10. Limitação de Responsabilidade</h3>
+        <p>O Mapa Astral da Alma é fornecido "como está" para fins de entretenimento e autoconhecimento.</p>
+        <p>Não nos responsabilizamos por decisões tomadas com base nas informações contidas no mapa.</p>
+      </div>
+
+      <div class="modal-section">
+        <h3>11. Suporte</h3>
+        <p>Oferecemos suporte por email durante 30 dias após a compra:</p>
+        <p><strong>Email:</strong> suporte@mapaastraldalma.com.br</p>
+        <p><strong>Horário:</strong> Seg-Sex, 9h-18h (horário de Brasília)</p>
+        <p><strong>Prazo de resposta:</strong> até 48 horas úteis</p>
+      </div>
+
+      <div class="modal-section">
+        <h3>12. Alterações nos Termos</h3>
+        <p>Reservamo-nos o direito de modificar estes termos a qualquer momento.</p>
+        <p>Alterações não afetam compras já realizadas.</p>
+      </div>
+
+      <div class="modal-section">
+        <h3>13. Lei Aplicável</h3>
+        <p>Estes termos são regidos pelas leis brasileiras.</p>
+        <p>Foro: Comarca de Santo Antônio de Jesus, Bahia.</p>
+      </div>
+
+      <div class="modal-section">
+        <h3>14. Contato</h3>
+        <p><strong>Email:</strong> astrologia.psa@gmail.com</p>
+      </div>
+
+      <div class="modal-section">
+        <p style="text-align: center; margin-top: 2rem;"><strong>Última atualização:</strong> Janeiro de 2025</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script>
+    function updateCountdown() {
+      const now = new Date();
+      const midnight = new Date();
+      midnight.setHours(24, 0, 0, 0);
+      const diff = midnight - now;
+
+      const hours = Math.floor(diff / (1000 * 60 * 60));
+      const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+      const h = hours.toString().padStart(2, '0');
+      const m = minutes.toString().padStart(2, '0');
+      const s = seconds.toString().padStart(2, '0');
+
+      document.getElementById('hours').textContent = h;
+      document.getElementById('minutes').textContent = m;
+      document.getElementById('seconds').textContent = s;
+
+      if (document.getElementById('hours2')) {
+        document.getElementById('hours2').textContent = h;
+        document.getElementById('minutes2').textContent = m;
+        document.getElementById('seconds2').textContent = s;
+      }
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // Modal functions
+    function openModal(modalId) {
+      document.getElementById(modalId).classList.add('active');
+      document.body.style.overflow = 'hidden'; // Prevent background scrolling
+    }
+
+    function closeModal(modalId) {
+      document.getElementById(modalId).classList.remove('active');
+      document.body.style.overflow = ''; // Re-enable scrolling
+    }
+
+    // Close modal when pressing ESC key
+    document.addEventListener('keydown', function(event) {
+      if (event.key === 'Escape') {
+        closeModal('modalPrivacidade');
+        closeModal('modalTermos');
+      }
+    });
+  </script>
+</body>
+</html>
