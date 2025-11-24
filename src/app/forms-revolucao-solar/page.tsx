@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import { createClient } from "@/integrations/supabase/client";
+import { useRouter } from "next/navigation";
+import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 
 // Stars Background Component
@@ -214,7 +215,7 @@ function CidadeAutocomplete({ value, estado, onChange, placeholder = "Cidade" }:
 }
 
 export default function FormsRevolucaoSolar() {
-  const supabase = createClient();
+  const router = useRouter();
   const [formData, setFormData] = useState({
     nomeCompleto: "",
     email: "",
@@ -233,7 +234,6 @@ export default function FormsRevolucaoSolar() {
   });
 
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitSuccess, setSubmitSuccess] = useState(false);
 
   // Gerar arrays para dropdowns
   const dias = Array.from({ length: 31 }, (_, i) => i + 1);
@@ -305,20 +305,31 @@ export default function FormsRevolucaoSolar() {
     });
   };
 
+  const preencherDadosTeste = () => {
+    setFormData({
+      nomeCompleto: "Maria Santos",
+      email: "maria.santos@exemplo.com",
+      telefone: "(21) 98888-7777",
+      dia: "20",
+      mes: "06",
+      ano: "1985",
+      horario: "10:15",
+      cidade: "Rio de Janeiro",
+      estado: "RJ",
+      pais: "Brasil",
+      anoPrevisao: "2026",
+      cidadeAniversario: "Salvador",
+      estadoAniversario: "BA",
+      idioma: "Português",
+    });
+    toast.success("Dados de teste preenchidos!");
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
 
-    const { data: { user } } = await supabase.auth.getUser();
-
-    if (!user) {
-      toast.error("Você precisa estar logado para enviar o pedido.");
-      setIsSubmitting(false);
-      return;
-    }
-
     const orderData = {
-      user_id: user.id,
       full_name: formData.nomeCompleto,
       email: formData.email,
       phone: formData.telefone,
@@ -342,33 +353,15 @@ export default function FormsRevolucaoSolar() {
     if (error) {
       console.error("Erro ao salvar pedido:", error);
       toast.error("Erro ao enviar pedido. Tente novamente.");
+      setIsSubmitting(false);
     } else {
-      setSubmitSuccess(true);
       toast.success("Pedido de Revolução Solar enviado com sucesso!");
-      
-      // Reset após 3 segundos
-      setTimeout(() => {
-        setSubmitSuccess(false);
-        setFormData({
-          nomeCompleto: "",
-          email: "",
-          telefone: "",
-          dia: "",
-          mes: "",
-          ano: "",
-          horario: "",
-          cidade: "",
-          estado: "",
-          pais: "Brasil",
-          anoPrevisao: "",
-          cidadeAniversario: "",
-          estadoAniversario: "",
-          idioma: "Português",
-        });
-      }, 3000);
-    }
 
-    setIsSubmitting(false);
+      // Redirecionar para página de agradecimento
+      setTimeout(() => {
+        router.push("/obrigado?tipo=revolucao-solar");
+      }, 1000);
+    }
   };
 
   const isFormValid = () => {
@@ -411,6 +404,17 @@ export default function FormsRevolucaoSolar() {
         {/* Form Container */}
         <div className="max-w-3xl mx-auto">
           <div className="bg-white rounded-2xl shadow-2xl p-5 md:p-6 border-2 border-vibrant-gold/30">
+            {/* Botão de Teste */}
+            <div className="mb-4 flex justify-end">
+              <button
+                type="button"
+                onClick={preencherDadosTeste}
+                className="px-4 py-2 bg-gray-600 text-white rounded-lg hover:bg-gray-700 transition-colors text-sm"
+              >
+                🧪 Preencher com dados de teste
+              </button>
+            </div>
+
             <form onSubmit={handleSubmit} className="grid gap-2 md:gap-3 md:grid-cols-2">
               {/* Nome Completo */}
               <div className="md:col-span-2">
@@ -444,6 +448,9 @@ export default function FormsRevolucaoSolar() {
                   className="w-full px-4 py-2.5 border-2 border-gray-300 rounded-xl focus:border-vibrant-gold focus:outline-none transition-colors text-night-blue"
                   placeholder="seuemail@exemplo.com"
                 />
+                <p className="mt-1.5 text-xs text-vibrant-gold font-medium">
+                  ⚠️ Use o mesmo e-mail da sua compra na Kiwify
+                </p>
               </div>
 
               {/* Telefone */}
@@ -624,10 +631,6 @@ export default function FormsRevolucaoSolar() {
                 {isSubmitting ? (
                   <span className="flex items-center justify-center gap-2">
                     <span className="animate-spin">⏳</span> Enviando...
-                  </span>
-                ) : submitSuccess ? (
-                  <span className="flex items-center justify-center gap-2">
-                    ✅ Dados Enviados com Sucesso!
                   </span>
                 ) : (
                   <span>☀️ Enviar Dados da Revolução Solar</span>

@@ -20,6 +20,13 @@ export const metadata: Metadata = {
   description: "Análise astrológica profissional de 50+ páginas com precisão de graus exatos. Multi-idioma (PT/EN/ES). Garantia 60 dias. R$ 97,00",
   keywords: "mapa astral, astrologia, autoconhecimento, mapa natal, signos, horóscopo personalizado",
   authors: [{ name: "Mapa Astral da Alma" }],
+  icons: {
+    icon: [
+      { url: '/icon.svg', type: 'image/svg+xml' },
+      { url: '/moon.svg', type: 'image/svg+xml' },
+    ],
+    apple: '/apple-icon.svg',
+  },
   openGraph: {
     title: "Mapa Astral da Alma | Descubra Seu Propósito em 48h",
     description: "Análise astrológica profissional de 50+ páginas com precisão de graus exatos. Multi-idioma (PT/EN/ES). Garantia 60 dias.",

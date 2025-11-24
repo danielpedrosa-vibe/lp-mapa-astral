@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import { createClient } from "@/integrations/supabase/client";
+import { useRouter } from "next/navigation";
+import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 
 // Stars Background Component
@@ -214,7 +215,7 @@ function CidadeAutocomplete({ value, estado, onChange, placeholder = "Cidade" }:
 }
 
 export default function FormsMapaAstral() {
-  const supabase = createClient();
+  const router = useRouter();
   const [formData, setFormData] = useState({
     nomeCompleto: "",
     email: "",
@@ -230,7 +231,6 @@ export default function FormsMapaAstral() {
   });
 
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitSuccess, setSubmitSuccess] = useState(false);
 
   // Gerar arrays para dropdowns
   const dias = Array.from({ length: 31 }, (_, i) => i + 1);
@@ -294,20 +294,28 @@ export default function FormsMapaAstral() {
     });
   };
 
+  const preencherDadosTeste = () => {
+    setFormData({
+      nomeCompleto: "João da Silva",
+      email: "joao.silva@exemplo.com",
+      telefone: "(11) 98765-4321",
+      dia: "15",
+      mes: "03",
+      ano: "1990",
+      horario: "14:30",
+      cidade: "São Paulo",
+      estado: "SP",
+      pais: "Brasil",
+      idioma: "Português",
+    });
+    toast.success("Dados de teste preenchidos!");
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
 
-    const { data: { user } } = await supabase.auth.getUser();
-
-    if (!user) {
-      toast.error("Você precisa estar logado para enviar o pedido.");
-      setIsSubmitting(false);
-      return;
-    }
-
     const orderData = {
-      user_id: user.id,
       full_name: formData.nomeCompleto,
       email: formData.email,
       phone: formData.telefone,
@@ -328,32 +336,15 @@ export default function FormsMapaAstral() {
     if (error) {
       console.error("Erro ao salvar pedido:", error);
       toast.error("Erro ao enviar pedido. Tente novamente.");
+      setIsSubmitting(false);
     } else {
-      setSubmitSuccess(true);
       toast.success("Pedido de Mapa Astral enviado com sucesso!");
-      
-      // Reset form data
-      setFormData({
-        nomeCompleto: "",
-        email: "",
-        telefone: "",
-        dia: "",
-        mes: "",
-        ano: "",
-        horario: "",
-        cidade: "",
-        estado: "",
-        pais: "Brasil",
-        idioma: "Português",
-      });
 
-      // Remove mensagem de sucesso após 3 segundos
+      // Redirecionar para página de agradecimento
       setTimeout(() => {
-        setSubmitSuccess(false);
-      }, 3000);
+        router.push("/obrigado?tipo=mapa-astral");
+      }, 1000);
     }
-
-    setIsSubmitting(false);
   };
 
   const isFormValid = () => {
@@ -393,6 +384,17 @@ export default function FormsMapaAstral() {
         {/* Form Container */}
         <div className="max-w-3xl mx-auto">
           <div className="bg-white rounded-2xl shadow-2xl p-5 md:p-6 border-2 border-vibrant-gold/30">
+            {/* Botão de Teste */}
+            <div className="mb-4 flex justify-end">
+              <button
+                type="button"
+                onClick={preencherDadosTeste}
+                className="px-4 py-2 bg-gray-600 text-white rounded-lg hover:bg-gray-700 transition-colors text-sm"
+              >
+                🧪 Preencher com dados de teste
+              </button>
+            </div>
+
             <form onSubmit={handleSubmit} className="grid gap-2 md:gap-3 md:grid-cols-2">
               {/* Nome Completo */}
               <div className="md:col-span-2">
@@ -426,6 +428,9 @@ export default function FormsMapaAstral() {
                   className="w-full px-4 py-2.5 border-2 border-gray-300 rounded-xl focus:border-vibrant-gold focus:outline-none transition-colors text-night-blue"
                   placeholder="seuemail@exemplo.com"
                 />
+                <p className="mt-1.5 text-xs text-vibrant-gold font-medium">
+                  ⚠️ Use o mesmo e-mail da sua compra na Kiwify
+                </p>
               </div>
 
               {/* Telefone */}
@@ -564,10 +569,6 @@ export default function FormsMapaAstral() {
                 {isSubmitting ? (
                   <span className="flex items-center justify-center gap-2">
                     <span className="animate-spin">⏳</span> Enviando...
-                  </span>
-                ) : submitSuccess ? (
-                  <span className="flex items-center justify-center gap-2">
-                    ✅ Dados Enviados com Sucesso!
                   </span>
                 ) : (
                   <span>🌟 Enviar Dados do Mapa Astral</span>

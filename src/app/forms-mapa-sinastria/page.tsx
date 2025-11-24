@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import { createClient } from "@/integrations/supabase/client";
+import { useRouter } from "next/navigation";
+import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 
 // Stars Background Component
@@ -214,7 +215,7 @@ function CidadeAutocomplete({ value, estado, onChange, placeholder = "Cidade" }:
 }
 
 export default function FormsMapaSinastria() {
-  const supabase = createClient();
+  const router = useRouter();
   const [formData, setFormData] = useState({
     // Pessoa A
     nomeCompletoA: "",
@@ -243,7 +244,6 @@ export default function FormsMapaSinastria() {
   });
 
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitSuccess, setSubmitSuccess] = useState(false);
 
   // Gerar arrays para dropdowns
   const dias = Array.from({ length: 31 }, (_, i) => i + 1);
@@ -307,20 +307,38 @@ export default function FormsMapaSinastria() {
     });
   };
 
+  const preencherDadosTeste = () => {
+    setFormData({
+      nomeCompletoA: "Pedro Almeida",
+      emailA: "pedro.almeida@exemplo.com",
+      telefoneA: "(31) 99999-8888",
+      diaA: "10",
+      mesA: "05",
+      anoA: "1988",
+      horarioA: "08:45",
+      cidadeA: "Belo Horizonte",
+      estadoA: "MG",
+      paisA: "Brasil",
+      nomeCompletoB: "Ana Costa",
+      emailB: "ana.costa@exemplo.com",
+      telefoneB: "(31) 98888-7777",
+      diaB: "25",
+      mesB: "12",
+      anoB: "1992",
+      horarioB: "16:20",
+      cidadeB: "Belo Horizonte",
+      estadoB: "MG",
+      paisB: "Brasil",
+      idioma: "Português",
+    });
+    toast.success("Dados de teste preenchidos!");
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
 
-    const { data: { user } } = await supabase.auth.getUser();
-
-    if (!user) {
-      toast.error("Você precisa estar logado para enviar o pedido.");
-      setIsSubmitting(false);
-      return;
-    }
-
     const orderData = {
-      user_id: user.id,
       // Pessoa A
       full_name_a: formData.nomeCompletoA,
       email_a: formData.emailA,
@@ -353,40 +371,15 @@ export default function FormsMapaSinastria() {
     if (error) {
       console.error("Erro ao salvar pedido:", error);
       toast.error("Erro ao enviar pedido. Tente novamente.");
+      setIsSubmitting(false);
     } else {
-      setSubmitSuccess(true);
       toast.success("Pedido de Mapa de Sinastria enviado com sucesso!");
-      
-      // Reset após 3 segundos
-      setTimeout(() => {
-        setSubmitSuccess(false);
-        setFormData({
-          nomeCompletoA: "",
-          emailA: "",
-          telefoneA: "",
-          diaA: "",
-          mesA: "",
-          anoA: "",
-          horarioA: "",
-          cidadeA: "",
-          estadoA: "",
-          paisA: "Brasil",
-          nomeCompletoB: "",
-          emailB: "",
-          telefoneB: "",
-          diaB: "",
-          mesB: "",
-          anoB: "",
-          horarioB: "",
-          cidadeB: "",
-          estadoB: "",
-          paisB: "Brasil",
-          idioma: "Português",
-        });
-      }, 3000);
-    }
 
-    setIsSubmitting(false);
+      // Redirecionar para página de agradecimento
+      setTimeout(() => {
+        router.push("/obrigado?tipo=sinastria");
+      }, 1000);
+    }
   };
 
   const isFormValid = () => {
@@ -436,6 +429,17 @@ export default function FormsMapaSinastria() {
         {/* Form Container */}
         <div className="max-w-4xl mx-auto">
           <div className="bg-white rounded-2xl shadow-2xl p-5 md:p-6 border-2 border-vibrant-gold/30">
+            {/* Botão de Teste */}
+            <div className="mb-4 flex justify-end">
+              <button
+                type="button"
+                onClick={preencherDadosTeste}
+                className="px-4 py-2 bg-gray-600 text-white rounded-lg hover:bg-gray-700 transition-colors text-sm"
+              >
+                🧪 Preencher com dados de teste
+              </button>
+            </div>
+
             <form onSubmit={handleSubmit} className="space-y-6">
               {/* PESSOA A */}
               <div className="bg-mystic-purple/5 p-4 rounded-xl border-2 border-mystic-purple/20">
@@ -476,6 +480,9 @@ export default function FormsMapaSinastria() {
                       className="w-full px-4 py-2.5 border-2 border-gray-300 rounded-xl focus:border-vibrant-gold focus:outline-none transition-colors text-night-blue"
                       placeholder="seuemail@exemplo.com"
                     />
+                    <p className="mt-1.5 text-xs text-vibrant-gold font-medium">
+                      ⚠️ Use o mesmo e-mail da sua compra na Kiwify
+                    </p>
                   </div>
 
                   {/* Telefone A */}
@@ -616,6 +623,9 @@ export default function FormsMapaSinastria() {
                       className="w-full px-4 py-2.5 border-2 border-gray-300 rounded-xl focus:border-vibrant-gold focus:outline-none transition-colors text-night-blue"
                       placeholder="seuemail@exemplo.com"
                     />
+                    <p className="mt-1.5 text-xs text-vibrant-gold font-medium">
+                      ⚠️ Use o mesmo e-mail da sua compra na Kiwify
+                    </p>
                   </div>
 
                   {/* Telefone B */}
@@ -756,10 +766,6 @@ export default function FormsMapaSinastria() {
                 {isSubmitting ? (
                   <span className="flex items-center justify-center gap-2">
                     <span className="animate-spin">⏳</span> Enviando...
-                  </span>
-                ) : submitSuccess ? (
-                  <span className="flex items-center justify-center gap-2">
-                    ✅ Dados Enviados com Sucesso!
                   </span>
                 ) : (
                   <span>💕 Enviar Dados do Mapa de Sinastria</span>
